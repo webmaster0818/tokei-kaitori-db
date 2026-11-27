@@ -44,6 +44,14 @@ const walk = (dir) => {
 pages.push("/");
 walk(outDir);
 
+// ■ 2026-11-27 noindex のページは sitemap に載せない（型番3本以下のモデルハブ＝lib/models.ts isThinFamily）。
+//   固定リストではなく out/ の HTML の robots meta を見る＝ハブの型番が4本以上に戻れば自動で sitemap に戻る。
+//   （site-precheck の 6e「noindex が sitemap にある」と同じ判定）
+const NOINDEX_RE = /<meta name="robots" content="[^"]*noindex/i;
+const noindexPages = pages.filter((p) => NOINDEX_RE.test(fs.readFileSync(path.join(outDir, p, "index.html"), "utf8")));
+for (const p of noindexPages) EXCLUDE.add(p);
+if (noindexPages.length) console.log(`noindex のため sitemap から除外: ${noindexPages.length}本 ${noindexPages.join(" ")}`);
+
 const rank = (p) => (p === "/" ? 0 : p.startsWith("/brand/") ? 1 : p.startsWith("/model/") ? 2 : p === "/ranking/" ? 3 : p.startsWith("/shop/") ? 4 : p.startsWith("/ref/") ? 6 : 5);
 const urls = pages.filter((p) => !EXCLUDE.has(p)).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 
