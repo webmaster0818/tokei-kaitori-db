@@ -94,6 +94,19 @@ export function publishedFamilies(): Family[] {
   });
 }
 
+/**
+ * ■ 2026-11-27 型番が少ないモデルハブは noindex（11/26 宣言の既定案・点検 C7 /model/pelagos/ ほか）
+ *   掲載型番が THIN_HUB_MAX 以下のハブは、そのページだけの文字が表の数行しかない（11/27 時点で 2本=3頁・3本=5頁）。
+ *   ページ自体は残し（内部リンク・パンくずはそのまま）、robots を noindex,follow にする。
+ *   sitemap は scripts/generate-sitemap.mjs が noindex のページを自動で外す。
+ *   ⚠️ 固定リストにしない: 毎ビルド refsByFamily() の件数で決まるので、日次の取得で4本以上になれば自動で index・sitemap に戻る。
+ */
+export const THIN_HUB_MAX = 3;
+
+export function isThinFamily(slug: string): boolean {
+  return (refsByFamily()[slug]?.length ?? 0) <= THIN_HUB_MAX;
+}
+
 /** ハブ（/brand/<slug>/）を作るブランド */
 export function publishedBrands() {
   const byBrand = refsByBrand();

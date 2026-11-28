@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { latestDate, masterRefs, summarize, yen } from "@/lib/prices";
-import { publishedBrandOf, publishedFamilies, refsByFamily } from "@/lib/models";
+import { isThinFamily, publishedBrandOf, publishedFamilies, refsByFamily } from "@/lib/models";
 import { loadEditorial } from "@/lib/content";
 import { EditorialSection } from "@/components/EditorialSection";
 import { Arrow } from "@/components/Icons";
@@ -57,13 +57,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const d = latestDate();
   // ⚠️ label を公式表記に改めた家族（例: デイトナ→コスモグラフ デイトナ）も、既存ページの title / description は変えない（seoLabel）
   const name = f.seoLabel ?? f.label;
+  const descBody =
+    `${f.brand} ${name}の買取価格を型番ごとに比較しています。${d}時点で上限額が最も高いのは、${top?.ref ?? ""}の${top?.max ? yen(top.max) : "—"}です。` +
+    (widest?.spread ? `同じ型番でも、買取店により最大${yen(widest.spread)}の差があります。` : "");
+  const descTail = `各社の公開情報を、出典とあわせて掲載しています。`;
   return {
     title: `${f.brand} ${name}の買取相場｜${r.length}型番を買取店で比較【${d.slice(0, 7).replace("-", "年")}月】`,
-    description:
-      `${f.brand} ${name}の買取価格を型番ごとに比較しています。${d}時点で上限額が最も高いのは、${top?.ref ?? ""}の${top?.max ? yen(top.max) : "—"}です。` +
-      (widest?.spread ? `同じ型番でも、買取店により最大${yen(widest.spread)}の差があります。` : "") +
-      `各社の公開情報を、出典とあわせて掲載しています。`,
+    // 2026-11-27 型番名・金額が長いと160字を超える（11/26 の code-11-59 が163字＝precheck 11b）→ 超える日だけ締めの1文を省く
+    description: (descBody + descTail).length > 160 ? descBody : descBody + descTail,
     alternates: { canonical: `${SITE_URL}/model/${slug}/` },
+    // 型番が THIN_HUB_MAX（3）本以下のハブは noindex（sitemap からも自動で外れる）。件数は毎ビルド算出＝4本以上で自動復帰
+    ...(isThinFamily(slug) ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
