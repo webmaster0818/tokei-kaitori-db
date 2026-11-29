@@ -208,6 +208,8 @@ export function guides(): GuideMeta[] {
  */
 export function guideSlugFor(name: string): string | null {
   const rules: [RegExp, string][] = [
+    [/サンダーバード/, "rolex-thunderbird"],
+    [/コンプリケーション/, "patek-complications"],
     [/付属品/, "accessories-and-price"],
     [/オーバーホール/, "overhaul-before-selling"],
     [/相場の見方/, "how-to-read-prices"],
