@@ -180,7 +180,9 @@ def fetch(url: str, encoding: str = "utf-8") -> str:
     last: Exception | None = None
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=25, context=_ssl_context(attempt)) as res:
+            # 2026-11-28 銀座RASIN のブランド別ページ（約30〜55万バイト）が応答に30〜36秒かかり、25秒で切れて6〜7ブランドが0件
+            #   → 店単位の引き継ぎが効かず公開URLが 857→555 に急減（ガードで公開停止）。読み取りの上限を60秒に
+            with urllib.request.urlopen(req, timeout=60, context=_ssl_context(attempt)) as res:
                 return res.read().decode(encoding, errors="replace")
         except (ssl.SSLError, urllib.error.URLError) as e:
             # 証明書・接続の一時エラーだけ再試行する。HTTP 4xx/5xx（HTTPError も URLError の子）は
