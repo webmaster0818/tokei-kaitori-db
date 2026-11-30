@@ -1,7 +1,5 @@
 # 掲載を終えた型番ページの転送（scripts/generate-redirects.mjs がビルドごとに生成。手で編集しない）
-# 生成: 2026-11-29T11:25:20.543Z / 過去に公開した型番 800 / 公開中 780 / 転送 20型番・ハブ 0
-/ref/210.32.42.20.01.001/ /model/seamaster/ 301
-/ref/210.32.42.20.01.001 /model/seamaster/ 301
+# 生成: 2026-11-30T02:44:15.657Z / 過去に公開した型番 803 / 公開中 787 / 転送 16型番・ハブ 0
 /ref/215.30.46.51.03.001/ /model/seamaster/ 301
 /ref/215.30.46.51.03.001 /model/seamaster/ 301
 /ref/215.92.46.22.01.002/ /model/seamaster/ 301
@@ -12,14 +10,10 @@
 /ref/232.30.44.22.01.001 /model/seamaster/ 301
 /ref/232.32.44.22.01.001/ /model/seamaster/ 301
 /ref/232.32.44.22.01.001 /model/seamaster/ 301
-/ref/234.30.41.21.01.001/ /model/seamaster/ 301
-/ref/234.30.41.21.01.001 /model/seamaster/ 301
 /ref/311.10.39.30.01.001/ /model/speedmaster/ 301
 /ref/311.10.39.30.01.001 /model/speedmaster/ 301
 /ref/311.63.44.51.99.001/ /model/speedmaster/ 301
 /ref/311.63.44.51.99.001 /model/speedmaster/ 301
-/ref/324.23.38.50.02.002/ /model/speedmaster/ 301
-/ref/324.23.38.50.02.002 /model/speedmaster/ 301
 /ref/324.30.38.50.01.001/ /model/speedmaster/ 301
 /ref/324.30.38.50.01.001 /model/speedmaster/ 301
 /ref/324.30.38.50.03.002/ /model/speedmaster/ 301
@@ -32,8 +26,6 @@
 /ref/329.30.43.51.02.001 /model/speedmaster/ 301
 /ref/329.30.44.51.01.001/ /model/speedmaster/ 301
 /ref/329.30.44.51.01.001 /model/speedmaster/ 301
-/ref/329.92.43.51.10.001/ /model/speedmaster/ 301
-/ref/329.92.43.51.10.001 /model/speedmaster/ 301
 /ref/331.10.42.51.01.002/ /model/speedmaster/ 301
 /ref/331.10.42.51.01.002 /model/speedmaster/ 301
 /ref/332.10.41.51.11.001/ /model/speedmaster/ 301
