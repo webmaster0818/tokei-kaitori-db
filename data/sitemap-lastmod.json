@@ -2,7 +2,7 @@
  "_note": "sitemap の lastmod の元（scripts/generate-sitemap.mjs が更新。h=表示内容の指紋 d=それが変わった日）",
  "pages": {
   "/": {
-   "h": "d2c78a41dd8423c2",
+   "h": "cf0a8c3aad8bfb15",
    "d": "2026-12-01"
   },
   "/brand/audemars-piguet/": {
@@ -14,8 +14,8 @@
    "d": "2026-11-29"
   },
   "/brand/hublot/": {
-   "h": "37ff28a8c644600f",
-   "d": "2026-11-29"
+   "h": "a46c302e9c18a267",
+   "d": "2026-12-01"
   },
   "/brand/iwc/": {
    "h": "47554052060a3ec2",
@@ -34,7 +34,7 @@
    "d": "2026-11-29"
   },
   "/brand/rolex/": {
-   "h": "457bca2426140b01",
+   "h": "b9c1e42aa553f734",
    "d": "2026-12-01"
   },
   "/brand/tudor/": {
@@ -82,7 +82,7 @@
    "d": "2026-12-01"
   },
   "/model/daytona/": {
-   "h": "2c2edf275727414c",
+   "h": "cd7c1d614fc6c113",
    "d": "2026-12-01"
   },
   "/model/de-ville/": {
@@ -226,64 +226,76 @@
    "d": "2026-11-30"
   },
   "/faq/": {
-   "h": "47a2c12134722f49",
-   "d": "2026-11-29"
+   "h": "8cde785f09c5bdcf",
+   "d": "2026-12-01"
   },
   "/glossary/": {
-   "h": "cf778714b9d62da9",
-   "d": "2026-11-29"
+   "h": "be6982517296cc5c",
+   "d": "2026-12-01"
   },
   "/guide/": {
-   "h": "bd8c50be082bc798",
-   "d": "2026-11-29"
+   "h": "4e83bf9ad507e058",
+   "d": "2026-12-01"
   },
   "/guide/accessories-and-price/": {
-   "h": "378a908923d25c52",
-   "d": "2026-11-29"
+   "h": "e60b349945cae1ea",
+   "d": "2026-12-01"
   },
   "/guide/broken-rolex-buyback/": {
-   "h": "15a0f25b3d3b16d2",
-   "d": "2026-11-29"
+   "h": "2e6090628ba6284d",
+   "d": "2026-12-01"
   },
   "/guide/choosing-a-buyer/": {
-   "h": "2ec42b78463605df",
-   "d": "2026-11-29"
+   "h": "b2d2c96ee35a88a0",
+   "d": "2026-12-01"
+  },
+  "/guide/gold-watch-buyback/": {
+   "h": "52a122b3f72daa13",
+   "d": "2026-12-01"
   },
   "/guide/how-to-read-prices/": {
-   "h": "fe734f522c4ce1b8",
-   "d": "2026-11-29"
+   "h": "943aaaf412ee58e6",
+   "d": "2026-12-01"
+  },
+  "/guide/hublot-skeleton/": {
+   "h": "eff7c158776a9952",
+   "d": "2026-12-01"
   },
   "/guide/old-rolex-buyback/": {
-   "h": "94e422b6a795b294",
-   "d": "2026-11-29"
+   "h": "fa1ed7ef5eb8af3a",
+   "d": "2026-12-01"
   },
   "/guide/overhaul-before-selling/": {
-   "h": "2f398e820b3528c1",
-   "d": "2026-11-29"
+   "h": "f83feba5684555f1",
+   "d": "2026-12-01"
   },
   "/guide/patek-complications/": {
-   "h": "3f963277ef69bc75",
-   "d": "2026-11-29"
+   "h": "c0802754525f9402",
+   "d": "2026-12-01"
   },
   "/guide/rolex-home-visit-buyback/": {
-   "h": "f510884eec69a411",
-   "d": "2026-11-29"
+   "h": "62062480694c7df0",
+   "d": "2026-12-01"
   },
   "/guide/rolex-inheritance/": {
-   "h": "adde7d54c510574b",
-   "d": "2026-11-29"
+   "h": "a834ddeab2009934",
+   "d": "2026-12-01"
   },
   "/guide/rolex-reference-numbers/": {
-   "h": "637910f1db90a1bd",
-   "d": "2026-11-29"
+   "h": "d595e6850c333368",
+   "d": "2026-12-01"
+  },
+  "/guide/rolex-solid-gold-buyback/": {
+   "h": "8751193b9fce190f",
+   "d": "2026-12-01"
   },
   "/guide/rolex-thunderbird/": {
-   "h": "7bd503261a2953c2",
-   "d": "2026-11-29"
+   "h": "695de0284f924f64",
+   "d": "2026-12-01"
   },
   "/guide/watch-mail-in-buyback/": {
-   "h": "1d9bf680c18e5f17",
-   "d": "2026-11-29"
+   "h": "d5cc3e3a2ddb19c6",
+   "d": "2026-12-01"
   },
   "/ref/114060/": {
    "h": "8beb638692983f72",

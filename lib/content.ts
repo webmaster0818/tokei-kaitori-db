@@ -208,6 +208,9 @@ export function guides(): GuideMeta[] {
  */
 export function guideSlugFor(name: string): string | null {
   const rules: [RegExp, string][] = [
+    [/スケルトン/, "hublot-skeleton"],
+    [/金無垢/, "rolex-solid-gold-buyback"],
+    [/金時計/, "gold-watch-buyback"],
     [/サンダーバード/, "rolex-thunderbird"],
     [/コンプリケーション/, "patek-complications"],
     [/付属品/, "accessories-and-price"],
