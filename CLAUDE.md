@@ -469,3 +469,10 @@
 - 点検 C3 /guide/「当サイトの型番ページを使った比較の手順」＝ガイドの説明文（体験談ではない）＝誤検知・変更なし
 - **手動再実行（コーディネーター指示・共有ビルドロック下）**: 12:18 に日次スクリプトのビルド以降（取得は 11:39 の結果を使用）を実行 → 再び /ref/ の静的生成 60 秒超で失敗（12:26・空きメモリ 6%）。12:27 に**ビルドの間だけ** next.config.ts に `staticPageGenerationTimeout: 300` を入れて（ビルド後すぐ元に戻し、差分0を確認・コミットしていない）再実行 → 12:39 ビルド+sitemap OK・ガード 858→858 通過・`e22c9b8d9` push・wrangler デプロイOK。precheck ✅全項目OK。本番 brandwatchbank.com の sitemap は 13:05 に 858・lastmod 12/1 339本（pages.dev は即時・独自ドメインは約26分遅れ）
 - ⚠️ 負荷が高い日は日次が 60 秒制限で落ちる（11/27・12/1）。リポの next.config に staticPageGenerationTimeout を入れるかは判断待ち
+
+### 2026-12-01 夜 kwexp 20時の回：売却ガイド3本を追加（komehyo.jp・premiervalue.jp の作れる3語＝queue 空欄0）
+- 開始時の確認: 12/1 日次は手動再実行（`e22c9b8d9`）で本番反映済み・作業ツリー clean・origin と一致＝未 push 変更なし → 作成した。
+- 追加（`b8d24850e`）: /guide/hublot-skeleton/（ウブロ スケルトン・ロデオドライブの価格表で文字盤「スケルトン」の21型番を2社の上限額で比較・同社内でも 525.CM.0170.RX の表記が価格表 BK／買取実績スケルトンで分かれる点を記載）・/guide/rolex-solid-gold-buyback/（ロレックス 金無垢 買取・公式素材表記 18 ct 11本＋買取店の素材欄/掲載名20本＝31型番、同モデルの SS／ロレゾール／金無垢比較＝デイトナ・GMT はロレゾールが SS より低い）・/guide/gold-watch-buyback/（金時計 買取・5ブランド54型番、SS と金の比較＝IWC 2.3倍・デイトナ1.7倍・ノーチラス1.1倍・アクアノート 5167A が 5167R より高い、造幣局の品位区分 K18=750）。価格は 12/1 取得（大黒屋は 11/30 引き継ぎ分）。
+- 公式ページ: hublot.com・rolex.com は 403（回避していない）→ ロレックスの素材は data/specs の保存版 URL、ウブロは買取店の表記で書いた。
+- 導線: daytona（素材）・rolex（モデルと型番）・hublot（ビス/ラバー）の本文に売却ガイド名を追記し、guideSlugFor に スケルトン／金無垢／金時計 を追加。sitemap 858→861。precheck 全項目OK・heading-lint 0・trust-audit（check_page を out で実行）指摘0。push＋wrangler。
+- ⚠️ ビルドは素の設定で /brand/iwc が60秒超×3で失敗（20:09〜14）→ 12/1 昼と同じく**ビルドの間だけ** next.config.ts に `staticPageGenerationTimeout: 300`＋`experimental.cpus: 4` を入れて再実行（20:17〜25 成功）→ 元に戻した（差分0・コミットしていない）。
