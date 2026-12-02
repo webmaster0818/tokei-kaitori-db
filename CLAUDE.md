@@ -484,3 +484,9 @@
 - **本番確認**: pages.dev は 12:21 に sitemap 861・lastmod 12/2 345本。brandwatchbank.com は 12:49 に 861・12/2 345本＝HEAD の sitemap と完全一致（約28分遅れ）。/ref/126610lv/ は「取得日： 2026-12-02」。
 - **点検 C3（/guide/choosing-a-buyer/「当サイトを使った比較の手順」）**: 本番（?cb=）を読み直した。型番の確認→型番ページの見方→表の比べ方→出典で最新を確認→査定依頼、という読者向けの使い方の説明で、体験・実績の主張ではない＝誤検知（文言は変更なし）。「実績」「体験」「監修」「編集部」「実際に」「検証」「筆者」「実施」0件。
 - ⚠️ 300 秒だけでは足りない日がある（今日）。恒久化するなら `staticPageGenerationTimeout: 300`＋`experimental.cpus: 4` の組み合わせで検討（判断待ち）。
+
+### 2026-12-03 深夜 kwexp 深夜02時の回：売却ガイド3本を追加（brandadorer・brand-lex の作れる3語＝queue 空欄0）
+- 開始時の確認: 12/2 日次は手動再実行（`18f5fb18b`）で本番反映済み・作業ツリー clean・origin と一致＝未 push 変更なし → 作成した。
+- 追加（`fde367ad0`）: /guide/rolex-blue-submariner/（青サブ・LB の6桁6型番＋5桁 16613/16618 の青文字盤価格・同世代同素材の LN との中古上限額比較＝差0〜70万円。126619LB は文字盤ブラック〔公式保存版〕）・/guide/rolex-green-submariner/（グリーンサブ・16610LV/116610LV/126610LV の3世代と大黒屋の通称カーミット/ハルク/スターバックス・同世代 LN 比＝約1.05/1.65/1.38倍）・/guide/rolex-sale-tax/（ロレックス 売却 税金・国税庁 No.3105/3152/2250/1900＋所得税法施行令25条。「時計」の品目記載なし＝判断しない。参考に掲載ロレックス229型番は上限額（最低）も全て30万円超〔最低 176200 450,000円〕）。価格は 12/2 取得（out の型番ページ値）。大黒屋 rolex_submariner.html は 12/3 確認。
+- 導線: submariner の解説文に売却ガイド名2本、rolex-inheritance に税金ガイドへのリンク、guideSlugFor に 青サブ／グリーンサブ／税金 を追加。sitemap 861→864（変化した23頁の lastmod を 2026-12-03 に＝data/sitemap-lastmod.json と sitemap.xml を手で合わせた。生成スクリプトは価格の最新日 12/2 を付けるため）。precheck 全項目OK・heading-lint（新規頁）0・trust-audit（check_page）指摘0。push＋wrangler。
+- ビルドは 12/1 夜と同じく**ビルドの間だけ** `staticPageGenerationTimeout: 300`＋`experimental.cpus: 4`（02:06〜02:12・約6分で成功）→ 元に戻した（差分0・コミットしていない）。
