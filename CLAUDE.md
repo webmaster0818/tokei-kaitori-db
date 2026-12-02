@@ -476,3 +476,11 @@
 - 公式ページ: hublot.com・rolex.com は 403（回避していない）→ ロレックスの素材は data/specs の保存版 URL、ウブロは買取店の表記で書いた。
 - 導線: daytona（素材）・rolex（モデルと型番）・hublot（ビス/ラバー）の本文に売却ガイド名を追記し、guideSlugFor に スケルトン／金無垢／金時計 を追加。sitemap 858→861。precheck 全項目OK・heading-lint 0・trust-audit（check_page を out で実行）指摘0。push＋wrangler。
 - ⚠️ ビルドは素の設定で /brand/iwc が60秒超×3で失敗（20:09〜14）→ 12/1 昼と同じく**ビルドの間だけ** next.config.ts に `staticPageGenerationTimeout: 300`＋`experimental.cpus: 4` を入れて再実行（20:17〜25 成功）→ 元に戻した（差分0・コミットしていない）。
+
+### 2026-12-02 朝ルーチン 大黒屋の証明書チェーン復旧・12/2 日次はビルド失敗→手動再実行で本番反映（sitemap 861）・点検 C3 は誤検知（コード変更なし）
+- **大黒屋 kaitori.e-daikoku.com**: 09:19 に `openssl s_client -showcerts` でサーバーが中間証明書（SECOM Passport for Web OV RSA CA 2024 → SECOM TLS RSA Root CA 2024）を送っていることを確認＝チェーン不備は解消。Python urllib で 200、リポの `fetch`＋`parse_daikokuya`（omega）で44件。12/2 日次で大黒屋 223件を当日取得（引き継ぎではない・daydate は以前から0件）。
+- **12/2 日次**: 11:25:00 開始 → 11:38:48 取得OK（total 12,822・errors 2＝ロデオ2型番／ウォッチニアン25型番の掲載落ち引き継ぎのみ）→ 11:47:58「🚨 ビルド失敗」（/ref/3513.50 ではなく /ref/16518 が 60 秒超×3・11/27・12/1 と同型）。
+- **手動再実行（共通ロック下・取得は 11:38:48 の結果）**: ① 11:48 に**ビルドの間だけ** `staticPageGenerationTimeout: 300` で実行 → 12:11 失敗（11 workers で /ref/ 多数が 300 秒超・/ref/3513.50 が3回失敗・空きメモリほぼ0・swap 3.7GB）。② 12:11 に `staticPageGenerationTimeout: 300`＋`experimental.cpus: 4`（12/1 夜 kwexp と同じ一時設定）で再実行 → 12:19:57 ビルド+sitemap OK（約8分）・ガード 861→861・precheck ✅全項目OK・`18f5fb18b` push・12:20:54 wrangler デプロイOK。next.config.ts は両回ともビルド後に元へ戻し差分0（コミットしていない）。
+- **本番確認**: pages.dev は 12:21 に sitemap 861・lastmod 12/2 345本。brandwatchbank.com は 12:49 に 861・12/2 345本＝HEAD の sitemap と完全一致（約28分遅れ）。/ref/126610lv/ は「取得日： 2026-12-02」。
+- **点検 C3（/guide/choosing-a-buyer/「当サイトを使った比較の手順」）**: 本番（?cb=）を読み直した。型番の確認→型番ページの見方→表の比べ方→出典で最新を確認→査定依頼、という読者向けの使い方の説明で、体験・実績の主張ではない＝誤検知（文言は変更なし）。「実績」「体験」「監修」「編集部」「実際に」「検証」「筆者」「実施」0件。
+- ⚠️ 300 秒だけでは足りない日がある（今日）。恒久化するなら `staticPageGenerationTimeout: 300`＋`experimental.cpus: 4` の組み合わせで検討（判断待ち）。
