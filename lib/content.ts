@@ -208,6 +208,7 @@ export function guides(): GuideMeta[] {
  */
 export function guideSlugFor(name: string): string | null {
   const rules: [RegExp, string][] = [
+    [/傷/, "rolex-scratches"],
     [/青サブ/, "rolex-blue-submariner"],
     [/グリーンサブ/, "rolex-green-submariner"],
     [/税金/, "rolex-sale-tax"],
