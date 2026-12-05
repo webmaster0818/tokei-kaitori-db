@@ -497,3 +497,9 @@
 - sitemap +1 = /ref/329.30.44.51.04.001/（オメガ）。
 - **本番確認**: pages.dev は 11:44 頃に 865・lastmod 12-03 366本・/ref/126610lv/「取得日： 2026-12-03」。brandwatchbank.com は 11:54 時点でまだ 864（旧）→ 12:01 に 865・12-03 366本＝HEAD の sitemap と完全一致（約18分遅れ）。/ref/126610lv/ 取得日 12-03・/ref/329.30.44.51.04.001/ 200。
 - /ref/ 60秒制限の恒久化（300秒＋cpus 4）は判断待ちのまま（今日は不要だった）。
+
+### 2026-12-05 朝ルーチン /ref/ の静的生成制限 300 秒を恒久化（宣言済みの既定案）・lastmod 167本は既定案どおり変更なし・点検 C3 は誤検知
+- **どこで決まっていたか**: 日次 `scripts/daily-update.sh` は `npm run build`（= `next build` → generate-sitemap → generate-redirects）を素で呼ぶだけで、タイムアウトの指定は無い。`next.config.ts` にも無く、Next.js 16.2.12 の既定値 `staticPageGenerationTimeout: 60`（node_modules/next/dist/server/config-shared.js）が使われていた＝11/27・12/1・12/2 の日次失敗の原因。
+- **変更（`2e9e09acf`）**: `next.config.ts` に `staticPageGenerationTimeout: 300` を追加（コメントつき）。日次も kwexp も同じ next.config を読むので、手動で一時的に入れて戻す運用は不要になった。`experimental.cpus: 4` は入れていない（明日の宣言事項）。
+- **lastmod 167本**: 既定案「そのまま」＝変更なし（記録のみ）。
+- **点検 C3（/guide/「当サイトの型番ページを使った比較の手順」）**: 本番（?cb=）を読み直した。比較手順の説明で体験・実績の主張ではない＝誤検知（11/4〜12/2 と同じ・文言は変更なし）。「実績」「体験」「監修」「編集部」「実際に」「検証」「筆者」「実施」0件。C9（model/ref の表示 0%）は報告のみ。
