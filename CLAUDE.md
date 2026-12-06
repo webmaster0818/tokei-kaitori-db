@@ -508,3 +508,9 @@
 - 開始時の確認: 12/5 日次（`22bf2b2b3`）は push 済み・作業ツリー clean・origin と一致＝未 push 変更なし → 作成した。
 - 追加（`8396acbd9`）: /guide/rolex-scratches/（ロレックス 傷・384）。掲載8社の公式ページ（12/6 確認）から、中古価格の条件の「傷・打痕」部分を部位別（風防・ケース/ブレス・リューズ/バックル）に比較＝風防「無傷」はジャックロード・ロデオ、「目立つ傷」は大黒屋・なんぼや・RASIN、ギャラリーレアは部位指定なし、ウォッチニアンは相場要因に傷・ポリッシュ歴、クォーク rolex_buy.html は傷の記載なし。12/5 取得データで未使用/中古の上限額が1つずつそろう組（4社・55型番・253組）の中古÷未使用＝中央値 95.1%（大黒屋 90.7・RASIN 94.7・レア 95.3・ロデオ 97.3）。rolex.com は 403（回避していない）→ 研磨の公式案内は overhaul-before-selling へリンク。
 - 導線: guideSlugFor に「傷」を先頭で追加・brands/rolex.md の状態の段落に書名・overhaul-before-selling の Q「傷を磨く」にリンク。sitemap 865→866（変化した24頁の lastmod を 2026-12-06 に＝data/sitemap-lastmod.json・public/out の sitemap.xml を手で合わせた）。precheck 全項目OK・heading-lint 0・trust-audit（check_page）指摘0。push＋wrangler。ビルドは素の設定（300秒）で約3分・cpus 指定なし。
+
+### 2026-12-06 朝ルーチン 日次ビルドの静的生成ワーカーを4に固定（宣言済みの既定案 A）・12/5 日次は自動成功・点検 C3 は誤検知
+- **変更**: `next.config.ts` に `experimental: { cpus: 4 }` を追加（12/5 の `staticPageGenerationTimeout: 300` と組み合わせ＝12/1 夜・12/2・12/3 深夜に一時設定で通っていた形）。既定は CPU 数−1（11 workers）で、混雑日にメモリを奪い合い 300 秒でも /ref/ が落ちた（12/2）。日次 `daily-update.sh` は `npm run build` で同じ next.config を読むので、スクリプトは変更なし。
+- **検証（共通ロック下・09:18〜09:24）**: 「Generating static pages using 4 workers (879/879) in 5.7min」・sitemap 866（HEAD と同数）・precheck 全項目OK。ビルドで書き換わった public/_redirects（生成時刻の行のみ）は戻した。本番の内容は変わらない（設定のみ）＝**効くのは 12/6 11:25 の日次から**。
+- **12/5 日次**: 11:25:00 開始 → 11:38:51 取得OK → 11:41:45 ビルド+sitemap OK（300 秒設定・865）→ 11:41:51 push → 11:42:18 デプロイOK＝自動成功。
+- **点検 C3（/guide/・/guide/choosing-a-buyer/）**: 本番（?cb=）を読み直した。型番ページを使う比較手順の説明で体験・実績の主張ではない＝誤検知（11/4〜12/5 と同じ・文言は変更なし）。
