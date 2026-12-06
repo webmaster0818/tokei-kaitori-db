@@ -514,3 +514,9 @@
 - **検証（共通ロック下・09:18〜09:24）**: 「Generating static pages using 4 workers (879/879) in 5.7min」・sitemap 866（HEAD と同数）・precheck 全項目OK。ビルドで書き換わった public/_redirects（生成時刻の行のみ）は戻した。本番の内容は変わらない（設定のみ）＝**効くのは 12/6 11:25 の日次から**。
 - **12/5 日次**: 11:25:00 開始 → 11:38:51 取得OK → 11:41:45 ビルド+sitemap OK（300 秒設定・865）→ 11:41:51 push → 11:42:18 デプロイOK＝自動成功。
 - **点検 C3（/guide/・/guide/choosing-a-buyer/）**: 本番（?cb=）を読み直した。型番ページを使う比較手順の説明で体験・実績の主張ではない＝誤検知（11/4〜12/5 と同じ・文言は変更なし）。
+
+### 2026-12-07 深夜 kwexp 深夜02時の回：売却ガイド5本を追加（kaitori-off.net の作れる5語＝queue 空欄0）
+- 開始時の確認: 12/6 日次（`e87bc71dc`）は push 済み・作業ツリー clean・origin と一致＝未 push 変更なし → 作成した。
+- 追加（`58e0441f2`）: /guide/rolex-buyback-refused/（ロレックス 買取できない・大黒屋/なんぼや/GINZA RASIN/ロデオ/ウォッチニアン/クォークの FAQ 12/7 確認＝年齢・本人確認書類・カスタム品・付属品のみ・名義を項目別に比較）・/guide/after-diamond-watch/（アフターダイヤ 時計・大黒屋は買取可、なんぼや/RASIN はカスタム品を対象外。12/6 取得データで同じ店・中古・同区分の通常型番と末尾 G/NG 型番 109組＝中央値1.10倍、低い16組は全て金無垢デイトナ〔通常型番側に緑文字盤等の複数行〕・デイトジャスト系62組は1.14倍で下回り0）・/guide/tudor-heritage/（RASIN 6型番13行・ロデオ 70330 のみ「ヘリテージ」表記。2社比較は 70330 ブレス・79210CNU.0001・79830RB.0010。公式8コレクション〔10/17〕に Heritage なし）・/guide/tudor-royal/（28600/28500/28603/28503・ロデオ6行/RASIN 6行。10/17〜12/6 の全取得日で価格不変。公式 sitemap〔11/1〕の Royal 23型番に旧型番なし）・/guide/vacheron-fiftysix/（RASIN 7型番＋大黒屋 B487。大黒屋の公開値 2020年12月 900,000円→〜1,500,000円。公式仕様は data/specs の保存版）。
+- 70330・28600 はロデオが枝番付き・RASIN が枝番なしで /ref/ 頁が無い（名寄せの話・今回はガイド内で表記を対応させただけ）。tudorwatch.com・vacheron-constantin.com は 403（回避していない）→ 10/17・11/1・11/7 の照合記録を確認日つきで出典にした。
+- 導線: brands/rolex.md（買取できない・アフターダイヤ）・tudor.md（ヘリテージ・ロイヤル）・vacheron-constantin.md（フィフティーシックス）に書名を追記、guideSlugFor に5規則を先頭で追加。sitemap 866→871（変化した31頁の lastmod を 2026-12-07 に＝data/sitemap-lastmod.json・public/out の sitemap.xml を手で合わせた）。precheck 全項目OK・heading-lint 0・trust-audit（check_page）指摘0。push＋wrangler。ビルドは共通ロック下で約6分。
