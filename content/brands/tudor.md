@@ -34,7 +34,7 @@ sources:
 
 ## 主なコレクション
 
-2026年10月17日時点の公式サイトには、「Black Bay（ブラックベイ）」「Pelagos（ペラゴス）」「TUDOR Royal」「TUDOR Monarch」「Ranger」「TUDOR Northflag」「1926」「Clair de Rose」の8コレクションが掲載されています。[5]
+2026年10月17日時点の公式サイトには、「Black Bay（ブラックベイ）」「Pelagos（ペラゴス）」「TUDOR Royal」「TUDOR Monarch」「Ranger」「TUDOR Northflag」「1926」「Clair de Rose」の8コレクションが掲載されています。[5] 買取店の価格表で「ヘリテージ」の名称が付く型番は売却ガイド「チューダー ヘリテージの買取相場」、旧型番のロイヤル（28600 など）は売却ガイド「チューダー ロイヤルの買取相場」で、2社の価格を比較しています。
 
 公式サイトがペラゴスとともにブランドの主軸と位置付けるブラックベイは、「BLACK BAY 54」「BLACK BAY 58」「BLACK BAY 68」「BLACK BAY CHRONO」「BLACK BAY GMT」「BLACK BAY PRO」「BLACK BAY BRONZE」「BLACK BAY CERAMIC」などのラインに分かれています。ペラゴスにも「PELAGOS FXD」「PELAGOS 39」などのラインがあります。公式サイトでは、各モデルがケース径とケース素材を添えて紹介されています。[1][5]
 
