@@ -531,3 +531,10 @@
 - **公式照合（12/9・curl 既定UA）**: nanboya.com/shop/「全国145店舗」（掲載は 10/17 確認の 144）→ 修正。company/（設立 2019/9/10・港区港南・第301102004121号・事業内容）は一致→確認日 12/9。ほかに watchnian（company/store/method/faq＝設立 2005年7月・西新宿・第308930507238号・11店舗・出張エリア・金額同一・キャンセル）・大黒屋 company.html（285店舗 2026年8月現在・丸の内・昭和54年5月23日・第301049904375号）・クォーク about.html（18店舗 2025年12月末時点）・ジャックロード company を確認＝食い違いなし（確認日は変えていない）
 - **変更（`6217d2451`・wrangler 8d3e083a）**: content/shops/nanboya.md（本文 145店舗・「10月17日の確認時は144店舗」を併記・sources の company/shop checked 12-09・出典行）。ビルドは共通ロック下（09:25:57→09:31:47）で lastmod 変化1本＝/shop/nanboya/ を 12-09 に手で合わせた（data/sitemap-lastmod.json・public/out の sitemap.xml）。ビルドで書き換わった public/_redirects（生成時刻のみ）は戻した。precheck 全項目OK。Indexing は 429 → sitemap 再送（https://brandwatchbank.com/ プロパティ＝sc-domain は 403）
 - 点検 C3（/guide/「当サイトの型番ページを使った比較の手順」）: 本番を読み直した＝ガイド一覧の説明文で体験・実績の主張ではない＝誤検知（文言は変更なし）。時点記録ガイドの鮮度は判断待ちで触っていない
+
+### 2026-12-10 深夜 kwexp 深夜02時の回：売却ガイド2本を追加（monoloop・kaitori-senka の作ってよい2語）
+- 開始時の確認: 12/9 日次（`a46f7f773`）は push 済み・作業ツリー clean・origin と一致 → 作成した。
+- 追加（`0b954a09b`）: /guide/dead-battery-watch-buyback/（電池切れ 時計 買取・なんぼや/GINZA RASIN は「交換せず持ち込み」、大黒屋はオメガ頁・rolexfaq で「交換してから」、クォークは壊れたクォーツ不可＝12/10 確認。ロデオ/ウォッチニアンの FAQ は記載なし。12/9 価格表で「クォーツ/クオーツ/QZ」表記 82型番）・/guide/omega-aqua-terra/（アクアテラ 買取・2社以上の43型番を6社で比較。220＝480,000〜606,000円、231 の3針＝301,000〜480,000円、クオーツ 231.10.39.60.0x は RASIN 280,000円／ロデオ 150,000円＝同径同色の自動巻きの約44〜88%。差額の中央値 52,000円）。ケース径・キャリバーは data/specs の公式保存版。
+- 導線: seamaster.md・broken-rolex-buyback.md に書名、guideSlugFor に 電池切れ／アクアテラ。sitemap 871→873（変化31頁の lastmod を 2026-12-10 に手で合わせた）。precheck 全項目OK・heading-lint（新規頁）0・trust-audit（check_page）指摘0。push＋wrangler。本番 200 は 02:34（独自ドメインは約12分遅れ）。
+- ⚠️ 気づき（未修正）: 本文の `売却ガイド「[書名](/guide/…/)」` は inline() の正規表現で「ガイド「…」」側が先に当たり、リンク文字が `[書名](/guide/…/)` のまま表示される（既存17頁・43か所＝tudor-heritage 等）。新規2本は `売却ガイドの「[…](…)」` で回避。既存頁の直し方（本文を書名だけにする／正規表現を直す）は朝に確認。
+- skip: タンクフランセーズ 買取・カルティエ カリブル 買取（価格掲載2社ちょうど＝朝に確認・今回作らない語）。
