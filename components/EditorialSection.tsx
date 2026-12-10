@@ -48,6 +48,17 @@ function inline(text: string, keyBase: string, nSources: number): ReactNode[] {
         out.push(m[0]);
       }
     } else if (m[6]) {
+      // 「[書名](/guide/…/)」のように書名側にリンク記法がある場合は、そのリンクを使う（12/10 修正：記法がそのまま表示されていた）
+      const lk = m[6].match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+      if (lk) {
+        const href = localize(lk[2]);
+        const ext = /^https?:\/\//.test(href);
+        out.push(!ext && !isLive(href)
+          ? <span key={key}>{m[5]}「{lk[1]}」</span>
+          : <span key={key}>{m[5]}「<a href={href} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{lk[1]}</a>」</span>);
+        last = m.index + m[0].length;
+        continue;
+      }
       const slug = guideSlugFor(m[6]);
       out.push(slug ? <span key={key}>{m[5]}「<a href={`/guide/${slug}/`}>{m[6]}</a>」</span> : m[0]);
     }
