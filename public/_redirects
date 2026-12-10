@@ -1,5 +1,15 @@
 # 掲載を終えた型番ページの転送（scripts/generate-redirects.mjs がビルドごとに生成。手で編集しない）
-# 生成: 2026-12-09T02:44:26.285Z / 過去に公開した型番 804 / 公開中 788 / 転送 16型番・ハブ 0
+# 生成: 2026-12-10T02:50:35.551Z / 過去に公開した型番 804 / 公開中 779 / 転送 25型番・ハブ 0
+/ref/15510st.oo.1320st.06/ /model/royal-oak/ 301
+/ref/15510st.oo.1320st.06 /model/royal-oak/ 301
+/ref/15510st.oo.1320st.07/ /model/royal-oak/ 301
+/ref/15510st.oo.1320st.07 /model/royal-oak/ 301
+/ref/15510st.oo.1320st.08/ /model/royal-oak/ 301
+/ref/15510st.oo.1320st.08 /model/royal-oak/ 301
+/ref/15510st.oo.1320st.09/ /model/royal-oak/ 301
+/ref/15510st.oo.1320st.09 /model/royal-oak/ 301
+/ref/15510st.oo.1320st.10/ /model/royal-oak/ 301
+/ref/15510st.oo.1320st.10 /model/royal-oak/ 301
 /ref/215.30.46.51.03.001/ /model/seamaster/ 301
 /ref/215.30.46.51.03.001 /model/seamaster/ 301
 /ref/215.92.46.22.01.002/ /model/seamaster/ 301
@@ -10,6 +20,14 @@
 /ref/232.30.44.22.01.001 /model/seamaster/ 301
 /ref/232.32.44.22.01.001/ /model/seamaster/ 301
 /ref/232.32.44.22.01.001 /model/seamaster/ 301
+/ref/26240st.oo.1320st.05/ /model/royal-oak/ 301
+/ref/26240st.oo.1320st.05 /model/royal-oak/ 301
+/ref/26240st.oo.1320st.06/ /model/royal-oak/ 301
+/ref/26240st.oo.1320st.06 /model/royal-oak/ 301
+/ref/26240st.oo.1320st.07/ /model/royal-oak/ 301
+/ref/26240st.oo.1320st.07 /model/royal-oak/ 301
+/ref/26240st.oo.1320st.08/ /model/royal-oak/ 301
+/ref/26240st.oo.1320st.08 /model/royal-oak/ 301
 /ref/311.10.39.30.01.001/ /model/speedmaster/ 301
 /ref/311.10.39.30.01.001 /model/speedmaster/ 301
 /ref/311.63.44.51.99.001/ /model/speedmaster/ 301
