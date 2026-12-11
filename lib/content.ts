@@ -208,6 +208,7 @@ export function guides(): GuideMeta[] {
  */
 export function guideSlugFor(name: string): string | null {
   const rules: [RegExp, string][] = [
+    [/スピードマスター プロフェッショナル/, "omega-speedmaster-professional"],
     [/電池切れ/, "dead-battery-watch-buyback"],
     [/アクアテラ/, "omega-aqua-terra"],
     [/買取できない/, "rolex-buyback-refused"],
