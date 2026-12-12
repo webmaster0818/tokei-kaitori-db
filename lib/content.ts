@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { SITE_URL } from "./site";
+import { expandPriceTokens } from "./guide-prices";
 
 export type Source = { url: string; label?: string; checked?: string };
 export type Block =
@@ -162,7 +163,8 @@ function extractSources(blocks: Block[]): { blocks: Block[]; sources: Source[] |
 function read(file: string, kind: string, slug: string): Editorial | null {
   if (!fs.existsSync(file)) return null;
   const { meta, body } = parseFrontmatter(fs.readFileSync(file, "utf8"));
-  const parsed = extractSources(parseBody(body));
+  // 売却ガイドの価格欄（{{最高:REF}} 等）は日次の集計から埋める（lib/guide-prices.ts・2026-12-12）
+  const parsed = extractSources(parseBody(kind === "guides" ? expandPriceTokens(body) : body));
   if (!parsed.blocks.length) return null;
   const sources = (parsed.sources && parsed.sources.length ? parsed.sources : meta.sources).map((s) => ({ ...s, url: localize(s.url) }));
   return { kind, slug, title: meta.title, description: meta.description, sources, blocks: parsed.blocks };
