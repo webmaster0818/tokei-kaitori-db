@@ -12,10 +12,14 @@
 //   {{社数:REF}}          比較社数（価格を取得できた買取店の数＝型番ページの社数と同じ）
 //   {{中古最高:REF}}      状態が中古の行だけで求めた上限額（最高）
 //   {{店:REF:shop_id}}    その店の代表値（shopCeilings と同じ定義）
+//   {{行:REF:shop_id:語}} その店の、掲載名（model）と文字盤（dial）に語をすべて含む行の価格（2026-12-13 追加）。
+//                         語は「+」でつなぐと全部を含む行、先頭に「!」を付けるとその語を含まない行。
+//                         同じ店が同じ型番を仕様（ブレス/ストラップ・文字盤）ごとに別の価格で載せている表に使う。
+//                         当てはまる行の価格が1つにそろわないとき・行が無いときは「—」（推測でまとめない）
 // 値が無いとき（その日に取得できなかった型番・店）は「—」を出す。数値を推測で埋めない。
 import { latestDate, shopCeilings, summarize, currentRecords, yen } from "./prices";
 
-const TOKEN = /\{\{([^{}:]+)(?::([^{}:]+))?(?::([^{}:]+))?\}\}/g;
+const TOKEN = /\{\{([^{}:]+)(?::([^{}:]+))?(?::([^{}:]+))?(?::([^{}:]+))?\}\}/g;
 
 export function jaDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
@@ -30,7 +34,7 @@ function findRef(ref: string, date: string): string | null {
 
 export function expandPriceTokens(body: string, date = latestDate()): string {
   if (!body.includes("{{")) return body;
-  return body.replace(TOKEN, (all, name: string, a?: string, b?: string) => {
+  return body.replace(TOKEN, (all, name: string, a?: string, b?: string, w3?: string) => {
     const key = name.trim();
     if (key === "取得日") return jaDate(date);
     if (!a) return all;
@@ -56,6 +60,18 @@ export function expandPriceTokens(body: string, date = latestDate()): string {
       case "店": {
         const c = b ? s.ceilings.find((x) => x.shop_id === b.trim()) : undefined;
         return c ? yen(c.price) : "—";
+      }
+      case "行": {
+        if (!b || !w3) return all;
+        const words = w3.split("+").map((w) => w.trim()).filter(Boolean);
+        const rows = s.records.filter((r) => {
+          if (r.shop_id !== b.trim()) return false;
+          if (r.price_type !== "上限" && r.price_type !== "相場") return false;
+          const text = `${r.model ?? ""} ${r.dial ?? ""}`;
+          return words.every((w) => (w.startsWith("!") ? !text.includes(w.slice(1)) : text.includes(w)));
+        });
+        const prices = [...new Set(rows.map((r) => r.price_jpy))];
+        return prices.length === 1 ? yen(prices[0]) : "—";
       }
       default:
         return all;
