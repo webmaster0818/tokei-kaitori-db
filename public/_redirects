@@ -1,5 +1,5 @@
 # 掲載を終えた型番ページの転送（scripts/generate-redirects.mjs がビルドごとに生成。手で編集しない）
-# 生成: 2026-12-21T02:44:25.647Z / 過去に公開した型番 804 / 公開中 770 / 転送 34型番・ハブ 0
+# 生成: 2026-12-22T02:44:21.477Z / 過去に公開した型番 804 / 公開中 769 / 転送 35型番・ハブ 0
 /ref/15510st.oo.1320st.06/ /model/royal-oak/ 301
 /ref/15510st.oo.1320st.06 /model/royal-oak/ 301
 /ref/15510st.oo.1320st.07/ /model/royal-oak/ 301
@@ -62,6 +62,8 @@
 /ref/331.10.42.51.01.002 /model/speedmaster/ 301
 /ref/332.10.41.51.11.001/ /model/speedmaster/ 301
 /ref/332.10.41.51.11.001 /model/speedmaster/ 301
+/ref/5167a.001/ /model/aquanaut/ 301
+/ref/5167a.001 /model/aquanaut/ 301
 /ref/522.10.43.50.01.001/ /model/speedmaster/ 301
 /ref/522.10.43.50.01.001 /model/speedmaster/ 301
 /ref/5711.1a.010/ /model/nautilus/ 301
