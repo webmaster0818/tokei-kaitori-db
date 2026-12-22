@@ -3,13 +3,13 @@ title: 大黒屋の会社概要・宅配買取と買取価格表の公開方法
 description: 株式会社大黒屋の会社概要、宅配買取センターの査定の流れ、モデル別・ブランド別の買取価格表の見方と価格の条件を、同社の公式サイトにもとづいて解説します。
 sources:
   - url: https://kaitori.e-daikoku.com/company.html
-    checked: 2026-12-14
+    checked: 2026-12-22
   - url: https://kaitori.e-daikoku.com/faq.html
-    checked: 2026-12-14
+    checked: 2026-12-22
   - url: https://kaitori.e-daikoku.com/brand/brand/rolex_daytona.html
-    checked: 2026-12-14
+    checked: 2026-12-22
   - url: https://kaitori.e-daikoku.com/brand/brand/omega.html
-    checked: 2026-12-14
+    checked: 2026-12-22
 ---
 
 ## 大黒屋の概要
@@ -26,7 +26,7 @@ sources:
 
 ## 買取価格の公開方法
 
-大黒屋は、ロレックスはデイトナなどのモデルごとのページ、オメガなどはブランドごとのページで、型番別の買取価格表を公開しています。価格表は「未使用品」と「中古品」の2列で構成され、価格が掲載されていない型番は「お問い合わせ」と表示されます。各価格表には更新日が表示されています。[3][4]
+大黒屋は、ロレックスはデイトナなどのモデルごとのページ、オメガなどはブランドごとのページで、型番別の買取価格表を公開しています。価格表は「未使用品」と「中古品」の2列で構成され、価格が掲載されていない型番は「お問い合わせ」と表示されます。2026年12月22日の確認時点では、中古品の列の金額は「〜 ¥3,600,000」「〜220,000円」のように「〜」を付けた表示でした。各価格表には更新日が表示されています。[3][4]
 
 価格表の金額は、一定の状態を満たす場合の価格として示されています。たとえばデイトナの価格表では、未使用品は最新の保証書の日付が1か月以内であることなど、中古品は保証書の日付が6か月以内で付属品がそろい、外装に目立つ傷がないことなどが条件です。オメガの価格表は、メーカー保証書の日付が1年以内の美品の目安金額（旧モデルを除く）と注記されています。[3][4]
 
@@ -52,7 +52,7 @@ sources:
 
 ## 出典
 
-1. 大黒屋「会社概要」 https://kaitori.e-daikoku.com/company.html （2026年12月14日確認）
-2. 大黒屋「よくある質問」 https://kaitori.e-daikoku.com/faq.html （2026年12月14日確認）
-3. 大黒屋「ロレックス デイトナ 買取」 https://kaitori.e-daikoku.com/brand/brand/rolex_daytona.html （2026年12月14日確認）
-4. 大黒屋「オメガ 買取」 https://kaitori.e-daikoku.com/brand/brand/omega.html （2026年12月14日確認）
+1. 大黒屋「会社概要」 https://kaitori.e-daikoku.com/company.html （2026年12月22日確認）
+2. 大黒屋「よくある質問」 https://kaitori.e-daikoku.com/faq.html （2026年12月22日確認）
+3. 大黒屋「ロレックス デイトナ 買取」 https://kaitori.e-daikoku.com/brand/brand/rolex_daytona.html （2026年12月22日確認）
+4. 大黒屋「オメガ 買取」 https://kaitori.e-daikoku.com/brand/brand/omega.html （2026年12月22日確認）
