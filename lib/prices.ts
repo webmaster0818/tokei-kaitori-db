@@ -6,6 +6,8 @@ export type PriceRecord = {
   shop: string;
   shop_id: string;
   ref: string;
+  /** 取得スクリプトが付けるブランド名 */
+  brand?: string;
   model?: string;
   dial?: string;
   material?: string;

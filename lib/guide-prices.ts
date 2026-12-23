@@ -16,14 +16,170 @@
 //                         語は「+」でつなぐと全部を含む行、先頭に「!」を付けるとその語を含まない行。
 //                         同じ店が同じ型番を仕様（ブレス/ストラップ・文字盤）ごとに別の価格で載せている表に使う。
 //                         当てはまる行の価格が1つにそろわないとき・行が無いときは「—」（推測でまとめない）
+//   {{一覧:REF}}          中古の価格を店ごとに「店名 〇円」で並べる（2026-12-23 追加）。相場は（相場）、通常の買取価格は（通常）、
+//                         取得日が最新スナップショットより前の値（引き継ぎ分）は（〇月〇日取得）を付ける
+//   {{差額:REF}}          中古の上限額・相場の、最も高い店と最も低い店の差（通常の買取価格は含めない・2社未満は「—」）
+//   {{範囲:GROUP}}        型番の組（GUIDE_GROUPS）の中古の上限額・相場の最低〜最高
+//   {{差額中央値:GROUP}} {{差額型番数:GROUP}} {{差額上位:GROUP:件数}} {{最高店の内訳:GROUP}}  組の中での店舗間の差額の集計
+//   {{未使用比:shop_id:項目}}  ロレックスの、同じ店・型番・仕様で未使用と中古の上限額が1つずつそろう組の集計（shop_id は all も可。
+//                         項目＝型番数・組数・中央値・範囲・差額）
+//   {{クオーツ:項目}}     掲載名にクォーツ・クオーツ・QZ とある型番の数（項目＝型番数・ブランド別・店舗別）
 // 値が無いとき（その日に取得できなかった型番・店）は「—」を出す。数値を推測で埋めない。
-import { latestDate, shopCeilings, summarize, currentRecords, yen } from "./prices";
+import { latestDate, shopCeilings, summarize, currentRecords, yen, type PriceRecord } from "./prices";
 
 const TOKEN = /\{\{([^{}:]+)(?::([^{}:]+))?(?::([^{}:]+))?(?::([^{}:]+))?\}\}/g;
 
 export function jaDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   return `${y}年${m}月${d}日`;
+}
+
+// ── 2026-12-23 追加：型番の組・店舗間の差額・状態別の集計（値はすべて currentRecords の実レコードから計算する） ──
+
+/** 集計に使う型番の組。ガイドの表に載せている型番と同じにする（表の行を増減したらここも直す） */
+export const GUIDE_GROUPS: Record<string, string[]> = {
+  "アクアテラ": ["220.10.38.20.01.001", "220.10.38.20.02.001", "220.10.38.20.03.001", "220.10.41.21.01.001", "220.10.41.21.02.001", "220.10.41.21.03.002", "231.10.39.21.01.001", "231.10.39.21.01.002", "231.10.39.21.02.001", "231.10.39.21.02.002", "231.10.39.21.03.001", "231.10.39.21.03.002", "231.10.39.21.06.001", "231.10.39.22.01.001", "231.10.39.22.02.001", "231.10.39.60.02.001", "231.10.39.60.06.001", "231.10.42.21.01.001", "231.10.42.21.01.002", "231.10.42.21.02.001", "231.10.42.21.02.004", "231.10.42.21.03.001", "231.10.42.21.06.001", "231.10.42.22.01.001", "231.10.42.22.02.001", "231.10.42.22.03.001", "231.10.43.22.01.001", "231.10.43.22.01.002", "231.10.43.22.03.001", "231.10.43.52.02.001", "231.10.43.52.03.001", "231.10.43.52.06.001", "231.10.44.50.01.001", "231.10.44.50.04.001", "231.10.44.50.06.001", "231.10.44.50.09.001", "231.10.44.52.04.001", "231.13.39.21.03.001", "231.13.42.21.02.001", "231.13.42.21.03.001", "231.13.42.21.06.001", "231.13.44.50.01.001", "231.13.44.50.02.001"],
+  "アクアテラ3針": ["220.10.38.20.01.001", "220.10.38.20.02.001", "220.10.38.20.03.001", "220.10.41.21.01.001", "220.10.41.21.02.001", "220.10.41.21.03.002", "231.10.39.21.01.001", "231.10.39.21.01.002", "231.10.39.21.02.001", "231.10.39.21.02.002", "231.10.39.21.03.001", "231.10.39.21.03.002", "231.10.39.21.06.001", "231.10.42.21.01.001", "231.10.42.21.01.002", "231.10.42.21.02.001", "231.10.42.21.02.004", "231.10.42.21.03.001", "231.10.42.21.06.001", "231.13.39.21.03.001", "231.13.42.21.02.001", "231.13.42.21.03.001", "231.13.42.21.06.001"],
+  "アクアテラクオーツ": ["231.10.39.60.02.001", "231.10.39.60.06.001"],
+  "アクアテラ年次": ["231.10.39.22.01.001", "231.10.39.22.02.001", "231.10.43.22.01.002"],
+  "アクアテラクロノ": ["231.10.44.50.01.001", "231.10.44.50.04.001", "231.10.44.50.06.001", "231.10.44.50.09.001", "231.13.44.50.01.001", "231.13.44.50.02.001"],
+  "アクアテラGMT": ["231.10.43.22.01.001", "231.10.43.22.03.001"],
+  "スピマスプロ": ["310.30.42.50.01.001", "310.30.42.50.01.002", "310.30.42.50.04.001", "310.32.42.50.01.001", "310.32.42.50.01.002", "311.30.42.30.01.004", "311.30.42.30.01.005", "311.30.42.30.01.006", "311.33.42.30.01.001", "3570.50", "3573.50", "3576.50", "3590.50", "3560.50", "310.20.42.50.01.001", "310.32.42.50.02.001", "522.20.42.30.06.001", "522.30.42.30.06.001"],
+  "スピマスプロ通常": ["310.30.42.50.01.001", "310.30.42.50.01.002", "310.30.42.50.04.001", "310.32.42.50.01.001", "310.32.42.50.01.002", "311.30.42.30.01.004", "311.30.42.30.01.005", "311.30.42.30.01.006", "311.33.42.30.01.001", "3570.50", "3573.50", "3576.50", "3590.50", "3560.50"],
+  "スピマスプロ3861": ["310.30.42.50.01.001", "310.30.42.50.01.002", "310.30.42.50.04.001", "310.32.42.50.01.001", "310.32.42.50.01.002"],
+  "スピマスプロ311": ["311.30.42.30.01.004", "311.30.42.30.01.005", "311.30.42.30.01.006", "311.33.42.30.01.001"],
+  "スピマスプロ4桁": ["3570.50", "3573.50", "3576.50", "3590.50", "3560.50"],
+};
+
+/** 一覧の店の並び（表の見た目を日によって変えない） */
+const SHOP_ORDER = ["ginzarasin", "nanboya", "daikokuya", "rodeodrive", "quark", "watchnian", "jackroad", "galleryrare"];
+const shopOrder = (id: string) => (SHOP_ORDER.indexOf(id) < 0 ? 99 : SHOP_ORDER.indexOf(id));
+
+function median(xs: number[]): number | null {
+  if (!xs.length) return null;
+  const a = [...xs].sort((x, y) => x - y);
+  const m = a.length >> 1;
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+
+function usedRecords(refRaw: string, date: string): PriceRecord[] {
+  const ref = findRef(refRaw, date);
+  return ref ? currentRecords(date).filter((r) => r.ref === ref && r.condition === "中古") : [];
+}
+
+/** 中古の上限額・相場の、店ごとの代表値（高い順） */
+function usedCeilings(ref: string, date: string) {
+  return shopCeilings(usedRecords(ref, date));
+}
+
+function spreadOf(ref: string, date: string): number | null {
+  const c = usedCeilings(ref, date);
+  return c.length >= 2 ? c[0].price - c[c.length - 1].price : null;
+}
+
+function listOf(ref: string, date: string): string {
+  const rows = usedRecords(ref, date);
+  const ceil = usedCeilings(ref, date);
+  const ids = [...new Set(rows.map((r) => r.shop_id))].sort((a, b) => shopOrder(a) - shopOrder(b));
+  const out = ids.map((id) => {
+    const mine = rows.filter((r) => r.shop_id === id);
+    const c = ceil.find((x) => x.shop_id === id);
+    const base = c ? mine.filter((r) => r.price_type === c.price_type) : mine;
+    const price = c ? c.price : median(mine.map((r) => r.price_jpy));
+    if (price == null) return null;
+    const notes: string[] = [];
+    if (c?.price_type === "相場") notes.push("相場");
+    if (!c) notes.push("通常");
+    // 月次公開の店（なんぼや）は取得日ではなく月で管理しているため対象外
+    const got = base.map((r) => r.fetched_at).sort().at(-1);
+    if (got && got < date && !base.some((r) => r.price_month)) {
+      const [, m, d] = got.split("-").map(Number);
+      notes.push(`${m}月${d}日取得`);
+    }
+    return `${mine[0].shop} ${yen(Math.round(price))}${notes.length ? `（${notes.join("・")}）` : ""}`;
+  }).filter((x): x is string => !!x);
+  return out.length ? out.join("／") : "—";
+}
+
+function groupToken(key: string, group: string, arg: string | undefined, date: string): string | null {
+  const refs = GUIDE_GROUPS[group];
+  if (!refs) return null;
+  if (key === "範囲") {
+    const ps = refs.flatMap((r) => usedCeilings(r, date).map((c) => c.price));
+    if (!ps.length) return "—";
+    const [lo, hi] = [Math.min(...ps), Math.max(...ps)];
+    return lo === hi ? yen(lo) : `${yen(lo)}〜${yen(hi)}`;
+  }
+  const spreads = refs.map((ref) => ({ ref, v: spreadOf(ref, date) })).filter((x): x is { ref: string; v: number } => x.v != null);
+  if (key === "差額型番数") return `${spreads.length}型番`;
+  if (key === "差額中央値") {
+    const m = median(spreads.map((x) => x.v));
+    return m == null ? "—" : yen(Math.round(m));
+  }
+  if (key === "差額上位") {
+    const top = [...spreads].sort((a, b) => b.v - a.v).slice(0, Number(arg) || 3);
+    return top.length ? top.map((x) => `${x.ref}（${yen(x.v)}）`).join("、") : "—";
+  }
+  if (key === "最高店の内訳") {
+    const n = new Map<string, number>();
+    let tie = 0;
+    for (const { ref } of spreads) {
+      const c = usedCeilings(ref, date);
+      if (c[1].price === c[0].price) { tie++; continue; }
+      n.set(c[0].shop, (n.get(c[0].shop) ?? 0) + 1);
+    }
+    const parts = [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja")).map(([shop, k]) => `${shop} ${k}型番`);
+    if (tie) parts.push(`複数の店が同額 ${tie}型番`);
+    return parts.length ? parts.join("、") : "—";
+  }
+  return null;
+}
+
+/** 未使用と中古の上限額が1つずつそろう組（ロレックス・同じ店・型番・モデル名・文字盤） */
+function conditionPairs(date: string) {
+  const g = new Map<string, { shop_id: string; ref: string; n: number[]; u: number[] }>();
+  for (const r of currentRecords(date)) {
+    if (r.brand !== "ロレックス" || r.price_type !== "上限") continue;
+    if (r.condition !== "未使用" && r.condition !== "中古") continue;
+    const k = [r.shop_id, r.ref, r.model ?? "", r.dial ?? ""].join("\u0000");
+    const e = g.get(k) ?? { shop_id: r.shop_id, ref: r.ref, n: [], u: [] };
+    // 複数の価格を中央値にまとめた行は「1つずつ」に当たらないため、組にしない
+    const vals = r.collapsed ? [r.collapsed.min, r.collapsed.max] : [r.price_jpy];
+    (r.condition === "未使用" ? e.n : e.u).push(...vals);
+    g.set(k, e);
+  }
+  return [...g.values()]
+    .filter((e) => new Set(e.n).size === 1 && new Set(e.u).size === 1)
+    .map((e) => ({ shop_id: e.shop_id, ref: e.ref, ratio: e.u[0] / e.n[0], diff: e.n[0] - e.u[0] }));
+}
+
+/** all で合わせる店＝ガイド rolex-scratches の表に載せている4社 */
+const CONDITION_SHOPS = ["daikokuya", "ginzarasin", "galleryrare", "rodeodrive"];
+
+function conditionToken(shop: string, field: string, date: string): string | null {
+  const rows = conditionPairs(date).filter((e) => (shop === "all" ? CONDITION_SHOPS.includes(e.shop_id) : e.shop_id === shop));
+  const pct = (x: number) => (x * 100).toFixed(1);
+  if (field === "型番数") return `${new Set(rows.map((e) => e.ref)).size}型番`;
+  if (field === "組数") return String(rows.length);
+  if (!["中央値", "範囲", "差額"].includes(field)) return null;
+  if (!rows.length) return "—";
+  const rs = rows.map((e) => e.ratio);
+  if (field === "中央値") return `${pct(median(rs)!)}%`;
+  if (field === "範囲") return `${pct(Math.min(...rs))}〜${pct(Math.max(...rs))}%`;
+  return yen(Math.round(median(rows.map((e) => e.diff))!));
+}
+
+function quartzToken(field: string, date: string): string | null {
+  const rows = currentRecords(date).filter((r) => /クォーツ|クオーツ|QZ/.test(`${r.model ?? ""} ${r.dial ?? ""}`));
+  if (field === "型番数") return `${new Set(rows.map((r) => r.ref)).size}型番`;
+  const by = new Map<string, Set<string>>();
+  for (const r of rows) {
+    const k = field === "ブランド別" ? (r.brand ?? "").replace("オーデマ・ピゲ", "オーデマ ピゲ") : field === "店舗別" ? r.shop : "";
+    if (!k) return null;
+    by.set(k, (by.get(k) ?? new Set<string>()).add(r.ref));
+  }
+  const parts = [...by].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0], "ja")).map(([k, v]) => `${k} ${v.size}型番`);
+  return parts.length ? parts.join("、") : "—";
 }
 
 function findRef(ref: string, date: string): string | null {
@@ -38,6 +194,14 @@ export function expandPriceTokens(body: string, date = latestDate()): string {
     const key = name.trim();
     if (key === "取得日") return jaDate(date);
     if (!a) return all;
+    if (["範囲", "差額中央値", "差額型番数", "差額上位", "最高店の内訳"].includes(key)) return groupToken(key, a.trim(), b?.trim(), date) ?? all;
+    if (key === "未使用比") return (b && conditionToken(a.trim(), b.trim(), date)) ?? all;
+    if (key === "クオーツ") return quartzToken(a.trim(), date) ?? all;
+    if (key === "一覧") return listOf(a, date);
+    if (key === "差額") {
+      const v = spreadOf(a, date);
+      return v == null ? "—" : yen(v);
+    }
     const ref = findRef(a, date);
     const s = ref ? summarize(ref, date) : null;
     if (!s) return "—";
