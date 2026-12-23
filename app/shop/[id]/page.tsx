@@ -5,7 +5,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { latestDate, yen } from "@/lib/prices";
 import { publishedRows, refPath, shopStats } from "@/lib/insights";
 import { loadEditorial } from "@/lib/content";
-import { CAMPAIGN_CEILING, CAPTURED_ON, priceTypeLabel } from "@/lib/shops";
+import { CAMPAIGN_CEILING, SHOP_AFFILIATE, CAPTURED_ON, priceTypeLabel } from "@/lib/shops";
 import { breadcrumb, graph, itemList, organization } from "@/lib/jsonld";
 import { EditorialSection } from "@/components/EditorialSection";
 import { IconFigures, IconLink, IconShop, IconTable } from "@/components/Icons";
@@ -158,6 +158,13 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
               「取得日」は当サイトが価格を取得した日、「買取店の更新日」は{st.name}が自社のページに表示している価格表の更新日（件数は当サイト掲載の価格の行数）です。
             </p>
             {CAMPAIGN_CEILING[id] && <p className="note mt-2">※{CAMPAIGN_CEILING[id].note}</p>}
+            {SHOP_AFFILIATE[id] && (
+              <div className="mt-6">
+                <a href={SHOP_AFFILIATE[id].href} target="_blank" rel="nofollow sponsored noopener" className="btn">{SHOP_AFFILIATE[id].label}</a>
+                <img src={SHOP_AFFILIATE[id].pixel} width={1} height={1} alt="" style={{ border: 0, display: "inline" }} />
+                <p className="note mt-2">PR（広告リンク）：{SHOP_AFFILIATE[id].note}掲載価格の集計や順位には影響しません。</p>
+              </div>
+            )}
             {st.image && (
               <figure className="shop-shot mt-8">
                 <img src={st.image} alt={`${st.name}の公式サイト（買取価格のページ）`} width={1280} height={800} loading="lazy" decoding="async" />

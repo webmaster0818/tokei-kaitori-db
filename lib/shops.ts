@@ -14,6 +14,19 @@ export const SHOP_PAGES: Record<string, { image?: string; url: string }> = {
   galleryrare: { image: "/images/shops/galleryrare.webp", url: "https://galleryrare.jp/watch/rolex/" },
 };
 
+/**
+ * 店舗ページに出す広告リンク（ASP 発行のコードをそのまま使う・計測画像と必ず対で出す）。
+ * 2026-12-23 ギャラリーレア＝A8 s00000019989001（websiteId 035）。成果は宅配買取の申込フォーム経由・買取額3万円以上。
+ */
+export const SHOP_AFFILIATE: Record<string, { href: string; pixel: string; label: string; note: string }> = {
+  galleryrare: {
+    href: "https://px.a8.net/svt/ejp?a8mat=4BIQI9+EUO08Y+4A8I+60H7M",
+    pixel: "https://www10.a8.net/0.gif?a8mat=4BIQI9+EUO08Y+4A8I+60H7M",
+    label: "ギャラリーレア買取公式サイト",
+    note: "宅配買取の申込みフォームを利用する方向けのリンクです。",
+  },
+};
+
 // 比較している8社の並び順と、グラフで使う識別色（店ごとに固定。順位や件数で色を変えない）。
 // ⚠️ 色は dataviz の検証スクリプトで隣接系列の色覚多様性チェックを通した8色（2026-10-17 に緑・紫・赤を追加して再検証:
 //    明度帯・彩度・CVD 隣接 ΔE 9.1 以上・通常視 ΔE 19.6 以上ですべて PASS）。既存5社の色は変えていない。
