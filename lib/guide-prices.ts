@@ -26,6 +26,7 @@
 //   {{クオーツ:項目}}     掲載名にクォーツ・クオーツ・QZ とある型番の数（項目＝型番数・ブランド別・店舗別）
 // 値が無いとき（その日に取得できなかった型番・店）は「—」を出す。数値を推測で埋めない。
 import { latestDate, shopCeilings, summarize, currentRecords, yen, type PriceRecord } from "./prices";
+import { FROZEN_SHOPS, frozenShop } from "./frozen";
 
 const TOKEN = /\{\{([^{}:]+)(?::([^{}:]+))?(?::([^{}:]+))?(?::([^{}:]+))?\}\}/g;
 
@@ -92,7 +93,7 @@ function listOf(ref: string, date: string): string {
     if (!c) notes.push("通常");
     // 月次公開の店（なんぼや）は取得日ではなく月で管理しているため対象外
     const got = base.map((r) => r.fetched_at).sort().at(-1);
-    if (got && got < date && !base.some((r) => r.price_month)) {
+    if (got && got < date && (frozenShop(id) || !base.some((r) => r.price_month))) {
       const [, m, d] = got.split("-").map(Number);
       notes.push(`${m}月${d}日取得`);
     }
@@ -188,8 +189,49 @@ function findRef(ref: string, date: string): string | null {
   return hit ? hit.ref : null;
 }
 
+/** 本文の記法が使う値に、取得を終了した店（data/frozen-shops.json）の価格が含まれるか */
+function frozenInTokens(body: string, date: string) {
+  const rows = currentRecords(date);
+  return FROZEN_SHOPS.filter((f) => {
+    const refs = new Set(rows.filter((r) => r.shop_id === f.id).map((r) => r.ref.toLowerCase()));
+    for (const [, name, a, b] of body.matchAll(TOKEN)) {
+      const key = name.trim();
+      if (!a || key === "未使用比") continue;
+      if (key === "クオーツ") {
+        if (rows.some((r) => r.shop_id === f.id && /クォーツ|クオーツ|QZ/.test(`${r.model ?? ""} ${r.dial ?? ""}`))) return true;
+        continue;
+      }
+      if (GUIDE_GROUPS[a.trim()]) {
+        if (GUIDE_GROUPS[a.trim()].some((x) => refs.has(x.toLowerCase()))) return true;
+        continue;
+      }
+      if ((key === "店" || key === "行") && b?.trim() !== f.id) continue;
+      if (refs.has(a.trim().toLowerCase())) return true;
+    }
+    return false;
+  });
+}
+
+/**
+ * 取得を終了した店の価格を含むガイドに、その取得日の注記を1回だけ入れる。
+ * 入れる位置は、価格表の前置き（「…自動で更新しています）。」）の直後。無ければ最初の {{取得日}} の文の直後。
+ * ⚠️ 「{{取得日}}に取得」の並びは崩さない（毎朝の鮮度点検 daily-site-check.py がこの並びの日付を読む）。
+ */
+function withFrozenNote(body: string, date: string): string {
+  const frozen = frozenInTokens(body, date).filter((f) => f.date < date);
+  if (!frozen.length) return body;
+  const mark = "自動で更新しています）。";
+  const table = body.indexOf(mark);
+  const first = body.indexOf("{{取得日}}");
+  const end = table >= 0 ? table + mark.length : first >= 0 ? body.indexOf("。", first) + 1 : 0;
+  if (end <= 0) return body;
+  const note = `${frozen.map((f) => `${f.name}の価格は${f.dateJa}に取得した値で、以降は更新していません。`).join("")}`;
+  return body.slice(0, end) + note + body.slice(end);
+}
+
 export function expandPriceTokens(body: string, date = latestDate()): string {
   if (!body.includes("{{")) return body;
+  body = withFrozenNote(body, date);
   return body.replace(TOKEN, (all, name: string, a?: string, b?: string, w3?: string) => {
     const key = name.trim();
     if (key === "取得日") return jaDate(date);

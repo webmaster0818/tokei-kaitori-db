@@ -1,0 +1,10 @@
+{
+  "_note": "自動取得をやめ、最後に取得した日の価格を取得日つきで掲載し続ける買取店。値は data/prices/<last_fetched>.json から読む（そのファイルを消さない）。fetch-watch-prices.py と lib/frozen.ts の両方が読む。",
+  "shops": {
+    "nanboya": {
+      "name": "なんぼや",
+      "last_fetched": "2026-12-28",
+      "reason": "nanboya.com の robots.txt が ClaudeBot を Disallow: / としているため（12/25・12/29 確認）。12/29 に取得を終了"
+    }
+  }
+}

@@ -17,6 +17,7 @@ import { cleanModelName, conditionRows, displayName, refInfo } from "@/lib/refin
 import { publishedRows } from "@/lib/insights";
 import { PriceHistoryChart } from "@/components/PriceHistoryChart";
 import { ShopGapBars } from "@/components/ShopGapBars";
+import { FROZEN_SHOPS, frozenNote, frozenShop } from "@/lib/frozen";
 
 export function generateStaticParams() {
   return publishableRefs().map((ref) => ({ ref: ref.toLowerCase() }));
@@ -72,6 +73,9 @@ export default async function RefPage({ params }: { params: Promise<{ ref: strin
   const ps = priceSeries(ref);
   const changes = [ceilingChange(ref, 7), ceilingChange(ref, 30)].filter((c): c is NonNullable<typeof c> => !!c);
   const similar = similarPriced(ref, 6);
+  // 自動取得を終了した買取店（data/frozen-shops.json）。最後の取得日を明記する
+  const frozenHere = FROZEN_SHOPS.filter((f) => s.records.some((r) => r.shop_id === f.id));
+  const topFrozen = s.ceilings[0] ? frozenShop(s.ceilings[0].shop_id) : null;
   const shopLink = (id: string) => (SHOP_IDS as readonly string[]).includes(id) ? `/shop/${id}/` : null;
   const ceilingShopIds = new Set(s.records.filter((r) => r.price_type === "上限" || r.price_type === "相場").map((r) => r.shop_id));
   const regularOnly = [...new Set(s.records.filter((r) => !ceilingShopIds.has(r.shop_id)).map((r) => r.shop))];
@@ -177,7 +181,7 @@ export default async function RefPage({ params }: { params: Promise<{ ref: strin
             {name} Ref.{ref} の買取価格・相場
           </h1>
           <p className="page-meta">
-            更新日：<time dateTime={date}>{jpDate}</time> / 買取店{s.shops.length}社の公開情報を毎日取得して比較
+            更新日：<time dateTime={date}>{jpDate}</time> / 買取店{s.shops.length}社の公開情報を{frozenHere.length ? `比較（${frozenHere.map((f) => `${f.name}は${f.dateJa}時点`).join("・")}、ほかは毎日取得）` : "毎日取得して比較"}
           </p>
         </div>
       </div>
@@ -207,7 +211,7 @@ export default async function RefPage({ params }: { params: Promise<{ ref: strin
           </div>
           {s.topShop && (
             <p className="summary-text">
-              {date}時点で最も高い上限額を公開しているのは、<strong>{s.topShop.shop}</strong>の{yen(s.topShop.price)}
+              {topFrozen ? `掲載中の価格で最も高いのは、${topFrozen.dateJa}に取得した` : `${date}時点で最も高い上限額を公開しているのは、`}<strong>{s.topShop.shop}</strong>の{yen(s.topShop.price)}
               {s.topShop.condition || s.topShop.isMedian ? `（${[s.topShop.condition, s.topShop.isMedian ? "文字盤等の違いによる複数価格の中央値" : null].filter(Boolean).join("・")}）` : ""}です。
               {s.spread != null && s.spread > 0 && <>同じ型番でも、買取店により最大{yen(s.spread)}の差があります。</>}
             </p>
@@ -276,7 +280,7 @@ export default async function RefPage({ params }: { params: Promise<{ ref: strin
         <p className="table-scroll-hint">表は横にスクロールしてご覧いただけます。</p>
         <p className="note mt-4">
           ※価格は各社の公開ページから取得したもので、取得日は買取店ごとに上表に記載しています。
-          取得元のサイトを一時的に閲覧できない日は、直近で取得できた日の価格を掲載し、その取得日を表示しています。「上限」は状態が良好な場合の最大額、「相場」は各社が相場として公開している値です。実際の査定額は、個体の状態・付属品・時期により変動します。ご利用前に、各社の公開ページにて最新の価格をご確認ください。
+          取得元のサイトを一時的に閲覧できない日は、直近で取得できた日の価格を掲載し、その取得日を表示しています。{frozenNote(s.records.map((r) => r.shop_id))}「上限」は状態が良好な場合の最大額、「相場」は各社が相場として公開している値です。実際の査定額は、個体の状態・付属品・時期により変動します。ご利用前に、各社の公開ページにて最新の価格をご確認ください。
           {hasPageUpdated && <>取得日の下の日付は「買取店の更新日」で、買取店が自社のページに表示している価格表の更新日です（表示のない買取店は「—」）。当サイトが毎日取得していても、買取店が価格表を更新していなければ同じ価格が続きます。</>}
           価格の区分や比べ方は、<a href="/guide/how-to-read-prices/">売却ガイド「時計の買取相場の見方」</a>でご説明しています。
         </p>
@@ -398,7 +402,7 @@ export default async function RefPage({ params }: { params: Promise<{ ref: strin
         <section className="reveal">
           <h2 className="block-title"><IconTrend />買取価格の推移</h2>
           <p className="prose-jp mb-5">
-            当サイトでは、各社の公開価格を毎日取得して記録しています。Ref.{ref}の記録は{fromMs(ps.start)}から{fromMs(ps.end)}までです。実線は上限額、破線は通常の買取価格、点線は相場（月ごとの相場として公開され、その日に掲載されていた値）を表しています。
+            当サイトでは、各社の公開価格を毎日取得して記録しています。Ref.{ref}の記録は{fromMs(ps.start)}から{fromMs(ps.end)}までです。{frozenHere.map((f) => `${f.name}の記録は${f.dateJa}で終了しています。`).join("")}実線は上限額、破線は通常の買取価格、点線は相場（月ごとの相場として公開され、その日に掲載されていた値）を表しています。
           </p>
           <PriceHistoryChart series={ps.series} start={ps.start} end={ps.end} refLabel={`Ref.${ref}`} />
           {changes.length > 0 && (
@@ -648,7 +652,7 @@ export default async function RefPage({ params }: { params: Promise<{ ref: strin
             <li>同じ型番でも公開額に{yen(s.spread)}の差があるため、売却の際は複数社の査定額を比較されることをおすすめします。</li>
           )}
           <li>文字盤の色や素材により価格が分かれる型番があります。上表で仕様を明記している行は、その条件での価格です。</li>
-          <li>価格を毎日更新する買取店もあるため、当サイトでも日次で取得し直しています（最終取得日：{date}）。</li>
+          <li>価格を毎日更新する買取店もあるため、当サイトでも日次で取得し直しています（最終取得日：{date}）。{frozenNote(s.records.map((r) => r.shop_id))}</li>
         </ul>
       </section>
 

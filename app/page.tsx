@@ -11,6 +11,7 @@ import { SectionHead } from "@/components/SectionHead";
 import { Arrow, IconBrand, IconDocument, IconFigures, IconSearch, IconShop, IconTable, IconTrend, IconWatch } from "@/components/Icons";
 import { topSpread } from "@/lib/insights";
 import { guides } from "@/lib/content";
+import { frozenNote } from "@/lib/frozen";
 
 export const metadata: Metadata = {
   title: `${SITE_NAME} — ${SITE_TAGLINE}`,
@@ -138,7 +139,7 @@ export default function Home() {
             </div>
             <p className="prose-jp reveal mt-10 max-w-3xl">
               当サイトでは、買取店が公開している腕時計の「型番別の買取価格」を毎日収集し、比較しています。
-              価格は各社の公開ページを出典とし、取得日を併記して掲載しています。
+              価格は各社の公開ページを出典とし、取得日を併記して掲載しています。{frozenNote()}
             </p>
           </div>
         </section>

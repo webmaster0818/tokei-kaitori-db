@@ -9,6 +9,7 @@ import { CAMPAIGN_CEILING, SHOP_AFFILIATE, CAPTURED_ON, priceTypeLabel } from "@
 import { breadcrumb, graph, itemList, organization } from "@/lib/jsonld";
 import { EditorialSection } from "@/components/EditorialSection";
 import { IconFigures, IconLink, IconShop, IconTable } from "@/components/Icons";
+import { frozenShop } from "@/lib/frozen";
 
 /*
   買取店ごとのページ（/shop/<shop_id>/）。
@@ -45,6 +46,7 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
   const date = latestDate();
   const total = publishedRows().length;
   const editorial = loadEditorial("shops", id);
+  const frozen = frozenShop(id);
   const others = shopStats().filter((s) => s.id !== id);
   const rate = st.ceilingRefs ? Math.round((st.topRefs.length / st.ceilingRefs) * 1000) / 10 : null;
   const refsSorted = [...st.refs].sort((a, b) => a.ref.localeCompare(b.ref));
@@ -117,7 +119,7 @@ export default async function ShopPage({ params }: { params: Promise<{ id: strin
                 </div>
               </div>
               <p className="summary-text">
-                当サイトでは、{st.name}が自社サイトで公開している買取価格を毎日取得しています。{date}時点で当サイトに掲載している{total}型番のうち、{st.name}の価格を掲載しているのは{st.refs.length}型番です。
+                {frozen ? `当サイトに掲載している${st.name}の買取価格は、同社が自社サイトで公開していた${frozen.dateJa}時点の値です。同日で価格の取得を終了しているため、最新の価格は同社の公式サイトでご確認ください。` : `当サイトでは、${st.name}が自社サイトで公開している買取価格を毎日取得しています。`}{date}時点で当サイトに掲載している{total}型番のうち、{st.name}の価格を掲載しているのは{st.refs.length}型番です。
                 {st.ceilingRefs > 0
                   ? <>上限額・相場を公開している{st.ceilingRefs}型番のうち、{st.topRefs.length}型番で比較各社の中で最も高い価格（同額を含む）を公開しています。</>
                   : <>{st.name}は通常の買取価格のみを公開しているため、上限額の比較には含めていません。</>}

@@ -8,6 +8,7 @@ import { applyRowFix, isHeldRow } from "./prices";
 import fs from "node:fs";
 import path from "node:path";
 import { collapseUndistinguished, latestDate, shopCeilings, summarize, type PriceRecord } from "./prices";
+import { frozenShop } from "./frozen";
 
 type HistoryDay = { date: string; records: PriceRecord[] };
 
@@ -42,14 +43,14 @@ function pickCurrent(records: PriceRecord[]): PriceRecord[] {
   return records.filter((r) => !r.price_month || newest.get(r.shop_id) === r.price_month);
 }
 
-export type CeilingPoint = { date: string; max: number; shop: string; shops: string[] };
+export type CeilingPoint = { date: string; max: number; shop: string; shopId: string; shops: string[] };
 
 /** 日ごとの上限額（最高）と、上限系の価格を出している店の一覧 */
 function ceilingOn(day: HistoryDay): CeilingPoint | null {
   // 型番ページの「上限額（最高）」と同じ定義（店ごとの代表値 shopCeilings の最大）
   const reps = shopCeilings(pickCurrent(day.records));
   if (!reps.length) return null;
-  return { date: day.date, max: reps[0].price, shop: reps[0].shop, shops: reps.map((r) => r.shop_id).sort() };
+  return { date: day.date, max: reps[0].price, shop: reps[0].shop, shopId: reps[0].shop_id, shops: reps.map((r) => r.shop_id).sort() };
 }
 
 export type CeilingChange = {
@@ -75,6 +76,8 @@ export function ceilingChange(ref: string, days: number): CeilingChange | null {
   const now = ceilingOn(last);
   const s = summarize(ref);
   if (!now || !s || s.ceilingMax == null || now.max !== s.ceilingMax) return null;
+  // 最高額が取得を終了した店の値のときは、値が動かないので前日比を出さない（data/frozen-shops.json）
+  if (frozenShop(now.shopId)) return null;
   const target = toMs(date) - days * DAY;
   let then: CeilingPoint | null = null;
   for (let i = hist.length - 1; i >= 0; i--) {
@@ -110,7 +113,7 @@ export type Series = {
  * 価格推移グラフ用の系列。店×区分ごとに1本。
  * - 日次公開の店: 取得日（fetched_at）ごとに、その店・その区分の最大額。取得元を閲覧できず
  *   前日の値を引き継いだ日は同じ取得日になるので、1点にまとめる。
- * - 月次公開の店（なんぼや「相場」）: 日ごとに、その日に掲載されていた最新月の値。
+ * - 月次公開の店（なんぼや「相場」）: 取得日ごとに、その日に掲載されていた最新月の値。取得を終了した店は最後の取得日で線が終わる。
  */
 export function priceSeries(ref: string): { series: Series[]; start: number; end: number } | null {
   const hist = readHistory(ref);
@@ -133,7 +136,7 @@ export function priceSeries(ref: string): { series: Series[]; start: number; end
       const r = rows[0];
       const key = `${r.shop_id}:${r.price_type}`;
       const e = daily.get(key) ?? { shopId: r.shop_id, shop: r.shop, priceType: r.price_type, monthly: !!r.price_month, byDate: new Map() };
-      const d = r.price_month ? day.date : r.fetched_at || day.date;
+      const d = r.fetched_at || day.date;
       const vals = rows.map((x) => x.price_jpy).sort((x, y) => x - y);
       const m = vals.length >> 1;
       const med = vals.length % 2 ? vals[m] : Math.floor((vals[m - 1] + vals[m]) / 2);

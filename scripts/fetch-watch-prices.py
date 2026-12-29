@@ -32,15 +32,6 @@ TODAY = datetime.now().strftime("%Y-%m-%d")
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 SLEEP = 2.0
 
-# なんぼやref取得数の上限。なんぼやは1URL=1型番なので、
-# 取得数がそのまま「2社以上そろう型番＝公開できるページ」の上限になる。
-# 小さすぎると tier1（既存公開ページの維持）だけで枠を使い切り、新規が1件も増えない。
-# オメガ163件を追加した結果、tier1（既存公開ページの維持）とtier2（新たに2社目になれる型番）を
-# 取り切るのに40では足りなくなったので引き上げた。320件×2秒＝約11分。
-NANBOYA_CAP = 320
-# 「前日公開していた型番」を何日さかのぼって拾うか（取得元の一時障害に耐えるため）
-KEEP_LOOKBACK_DAYS = 5
-
 # scripts/shops/<shop_id>.py のパーサで取得する店（2026-10-17 追加。ギャラリーレアは同日の第2弾で採用）。
 # 宝石広場（housekihiroba）は保留・ピアゾ（piazo）は不採用のため入れない。
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -332,51 +323,21 @@ def parse_daikokuya(html: str, url: str) -> list[dict]:
                 out.append(rec)
     return out
 
-def nanboya_ref(url: str) -> str:
-    """なんぼやの型番URLから型番を取り出す。
+def load_frozen() -> list[dict]:
+    """自動取得をやめた店（data/frozen-shops.json）の、最後に取得した日の行を返す。
 
-    ⚠️ ブランドによってURLの形が違う:
-        ロレックス .../rolex/air-king/ref-114210/
-        オメガ     .../omega/speedmaster/311-30-42-30-01-006/   ← ref- が付かない
+    取得日（fetched_at）は元の日付のまま。引き継ぎの14日期限（CARRY_DAYS）とは別の仕組みで、期限はない。
+    2026-12-29: なんぼや（nanboya.com）は robots.txt が ClaudeBot を拒否しているため取得を終了した。
     """
-    m = re.search(r"/([a-z0-9-]+)/$", url)
-    if not m:
-        return ""
-    seg = m.group(1)
-    seg = seg[4:] if seg.startswith("ref-") else seg
-    return norm_ref(seg.replace("-", "."))
-
-
-def nanboya_brand(url: str) -> str:
-    m = re.search(r"/price-list/([a-z-]+)/", url)
-    return {"rolex": "ロレックス", "omega": "オメガ",
-            "audemarspiguet": "オーデマ・ピゲ",
-            "vacheron-constantin": "ヴァシュロン・コンスタンタン"}.get(m.group(1) if m else "", "")
-
-
-def parse_nanboya(html: str, url: str) -> list[dict]:
-    out = []
-    ref = nanboya_ref(url) or "?"
-    upd = re.search(r'更新日：<time datetime="([\d-]+)"', html)
-    # タイトル例: 「オメガ スピードマスター プロフェッショナル 311.30.42.30.01.006 買取価格相場」
-    #             「ロレックス エアキング Ref.114210 買取価格相場」
-    # 型番の直前までがモデル名。型番の書き方が2通りあるのでどちらでも切れるようにする。
-    model = ""
-    title_m = re.search(r"<title>([^<|]+?)\s*買取価格相場", html)
-    if title_m:
-        model = re.split(r"\s*(?:Ref\.|[0-9]{3,}[0-9.]*\s*$)", title_m.group(1).strip())[0].strip()
-    # 月次履歴テーブル
-    hist_pat = re.compile(
-        r"<span>(20\d\d)年</span><span>(\d{1,2})月</span></td>\s*"
-        r'<td class="market-chart_pasttable_price">([\d,]+)円', re.S)
-    for m in hist_pat.finditer(html):
-        v = yen(m.group(3))
-        if v:
-            out.append({"shop": "なんぼや", "shop_id": "nanboya", "ref": ref, "model": model,
-                        "price_type": "相場", "condition": "中古",
-                        "price_month": f"{m.group(1)}-{int(m.group(2)):02d}",
-                        "price_jpy": v, "source_url": url,
-                        "page_updated": upd.group(1) if upd else None, "fetched_at": TODAY})
+    out: list[dict] = []
+    shops = json.loads((ROOT / "data" / "frozen-shops.json").read_text(encoding="utf-8"))["shops"]
+    for shop_id, info in shops.items():
+        src = ROOT / "data" / "prices" / f"{info['last_fetched']}.json"
+        rows = [r for r in json.loads(src.read_text(encoding="utf-8"))["records"] if r["shop_id"] == shop_id]
+        if not rows:
+            raise RuntimeError(f"{shop_id}: {src.name} に行が無い")
+        out.extend(rows)
+        print(f"{shop_id}: 取得終了。{info['last_fetched']} の {len(rows)}件を掲載")
     return out
 
 
@@ -538,70 +499,8 @@ def main() -> None:
             print(f"NG {name}: {e}")
         time.sleep(SLEEP)
 
-    # なんぼや: 他社と突合できる型番を優先して取得
-    other_refs = {r["ref"] for r in records}
-    nb_urls = []
-    for fn in ("nanboya-ref-urls.txt", "nanboya-omega-ref-urls.txt",
-               "nanboya-other-ref-urls.txt"):
-        p = ROOT / "data" / fn
-        if p.exists():
-            nb_urls += [u.strip() for u in p.read_text().splitlines() if u.strip()]
-
-    nb_ref = nanboya_ref
-
-    # ⚠️ 取得はNANBOYA_CAPで打ち切られるため、優先順位が変わると
-    #    「昨日まで2社以上そろっていた型番」が今日1社に落ち、公開中のページが消える。
-    #    実際に大黒屋のパーサを直した日に、デイトナ9型番がこれで落ちた。
-    #    そのため「前日すでに2社以上そろっていた型番」を最優先で固定する。
-    def already_published() -> set[str]:
-        snaps = sorted((ROOT / "data" / "prices").glob("*.json"))
-        prev = [f for f in snaps if f.stem != TODAY]
-        if not prev:
-            return set()
-        # ⚠️ 前日1日分だけを見てはいけない（2026-10-02に判明）。
-        #    取得元が1日落ちると、その日のスナップショットは既に欠けた状態なので、
-        #    「昨日公開していた型番」が少なく見積もられ、優先順位から外れて今日も取得されない。
-        #    ＝障害が1日で終わっても、こちらの都合でページが戻らない。
-        #    直近数日のどれかで2社そろっていれば維持する（union）。
-        recs = []
-        for f in prev[-KEEP_LOOKBACK_DAYS:]:
-            # 外れ値として保留にした値は公開に使っていないので数えない（lib/prices.ts と同じ）
-            recs.extend(r for r in json.loads(f.read_text(encoding="utf-8")).get("records", []) if not r.get("held"))
-        # ⚠️ ここで「ファイル名の暦月」で絞ってはいけない（2026-10-02に判明）。
-        #    月が変わった瞬間、月次公開のなんぼやは当月データが少ないため keep が縮み、
-        #    NANBOYA_CAP の優先順位から外れた型番が今日は取得されず、公開中のページが消える。
-        #    実際に10/1〜10/2で15ページがこれで落ちた。
-        #    lib/prices.ts の currentRecords() と同じ「店ごとに最も新しい月」で数える。
-        newest: dict[tuple[str, str], str] = {}
-        for r in recs:
-            if not r.get("price_month"):
-                continue
-            k = (r["ref"], r["shop"])
-            if k not in newest or r["price_month"] > newest[k]:
-                newest[k] = r["price_month"]
-        by: dict[str, set[str]] = {}
-        for r in recs:
-            if r.get("price_month") and newest.get((r["ref"], r["shop"])) != r["price_month"]:
-                continue
-            by.setdefault(r["ref"], set()).add(r["shop"])
-        return {k for k, v in by.items() if len(v) >= 2}
-
-    keep = already_published()
-    tier1 = [u for u in nb_urls if nb_ref(u) in keep]                              # 既存ページを維持
-    tier2 = [u for u in nb_urls if nb_ref(u) in other_refs and nb_ref(u) not in keep]  # 新たに2社目になれる
-    tier3 = [u for u in nb_urls if nb_ref(u) not in other_refs and nb_ref(u) not in keep]
-    for u in (tier1 + tier2 + tier3)[:NANBOYA_CAP]:
-        try:
-            html = fetch(u)
-            rows = parse_nanboya(html, u)
-            for _r in rows:
-                _r["brand"] = nanboya_brand(u)
-            records.extend(rows)
-            print(f"nanboya {nb_ref(u)}: {len(rows)} records")
-        except Exception as e:
-            errors.append(f"nanboya {u}: {e}")
-            print(f"NG nanboya {u}: {e}")
-        time.sleep(SLEEP)
+    # 自動取得をやめた店は、最後に取得した日の値を載せる
+    records.extend(load_frozen())
 
     # ⚠️ 店のサイトが落ちると、その店のレコードが丸ごと0件になり、
     #    2社目を失った型番のページが**その日のうちに404になる**。
@@ -712,8 +611,8 @@ def main() -> None:
     hist_dir.mkdir(exist_ok=True)
     by_ref: dict[str, list[dict]] = {}
     for r in records:
-        if r.get("price_month") and r["price_month"] != TODAY[:7]:
-            continue  # なんぼやの過去月履歴はマスタでなく当日スナップに含めない
+        if r.get("price_month") and r["price_month"] != (r.get("fetched_at") or TODAY)[:7]:
+            continue  # なんぼやの過去月の相場は含めない（取得日の月の値だけ。取得終了後も掲載中の値を残す）
         by_ref.setdefault(r["ref"], []).append(r)
     for ref, rows in by_ref.items():
         p = hist_dir / f"{re.sub(r'[^A-Z0-9.]', '_', ref)}.json"

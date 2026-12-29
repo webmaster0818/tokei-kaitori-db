@@ -6,6 +6,7 @@ import { publishedRows, refPath, signedPct, signedYen, topCeiling, topDown, topR
 import { pct0, taxLabel } from "@/lib/retail";
 import { breadcrumb, graph, itemList, organization } from "@/lib/jsonld";
 import { IconFigures, IconLink, IconTable, IconTrend } from "@/components/Icons";
+import { frozenNote } from "@/lib/frozen";
 
 /*
   買取価格ランキング（/ranking/）。
@@ -137,7 +138,7 @@ export default function RankingPage() {
           <section className="reveal">
             <h2 className="block-title"><IconFigures />ランキングの概要</h2>
             <p className="prose-jp">
-              当サイトでは、買取店が公開している型番別の買取価格を毎日取得し、{date}時点で{total}型番を掲載しています。{"このページでは、同じ型番における店舗間の差額、直近7日間の上限額（最高）の変動、上限額（最高）の高さの3つの観点で型番を並べています。"}
+              当サイトでは、買取店が公開している型番別の買取価格を毎日取得し、{date}時点で{total}型番を掲載しています。{frozenNote()}{"このページでは、同じ型番における店舗間の差額、直近7日間の上限額（最高）の変動、上限額（最高）の高さの3つの観点で型番を並べています。"}
               {retail.length > 0 && "あわせて、メーカー公式サイトの小売価格がわかる型番について、小売価格に対する上限額（最高）の割合が高い順にも並べています。"}
               {"各型番の名称から"}、買取店ごとの価格と出典をご確認いただけます。
             </p>
