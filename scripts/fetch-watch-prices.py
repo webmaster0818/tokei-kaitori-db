@@ -15,6 +15,7 @@
 """
 from __future__ import annotations
 import importlib
+import importlib.util
 import json
 import math
 import re
@@ -29,7 +30,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TODAY = datetime.now().strftime("%Y-%m-%d")
-UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+# 🚨 2026-12-30: ブラウザを名乗らない。robots.txt が拒否・読めないページと、断られた（HTTP 4xx/5xx）ページは開き直さない。
+UA = "price-table-fetcher/1.0 (automated)"
+ROBOTS_OK = Path.home() / ".openclaw/workspace/xnews/robots-ok.py"
+_robots: dict[str, tuple[bool, str]] = {}
+
+
+def robots_ok(url: str) -> tuple[bool, str]:
+    """robots.txt の確認（robots-ok.py の check）。同じURLは1回の実行で1度だけ。道具が無ければ開かない。"""
+    if url not in _robots:
+        spec = importlib.util.spec_from_file_location("robots_ok", ROBOTS_OK)
+        mod = importlib.util.module_from_spec(spec)  # type: ignore[arg-type]
+        spec.loader.exec_module(mod)  # type: ignore[union-attr]
+        _robots[url] = mod.check(url)
+    return _robots[url]
 SLEEP = 2.0
 
 # scripts/shops/<shop_id>.py のパーサで取得する店（2026-10-17 追加。ギャラリーレアは同日の第2弾で採用）。
@@ -167,6 +181,9 @@ def _ssl_context(attempt: int):
 
 
 def fetch(url: str, encoding: str = "utf-8") -> str:
+    ok, why = robots_ok(url)
+    if not ok:
+        raise RuntimeError(f"開かない（{why}）: {url}")
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     last: Exception | None = None
     for attempt in range(3):
@@ -175,9 +192,10 @@ def fetch(url: str, encoding: str = "utf-8") -> str:
             #   → 店単位の引き継ぎが効かず公開URLが 857→555 に急減（ガードで公開停止）。読み取りの上限を60秒に
             with urllib.request.urlopen(req, timeout=60, context=_ssl_context(attempt)) as res:
                 return res.read().decode(encoding, errors="replace")
+        except urllib.error.HTTPError:
+            raise  # 断られたら開き直さない（2026-12-30）
         except (ssl.SSLError, urllib.error.URLError) as e:
-            # 証明書・接続の一時エラーだけ再試行する。HTTP 4xx/5xx（HTTPError も URLError の子）は
-            # 2回目以降も同じ結果になるので、3回で諦めて最後の例外を投げる。
+            # 証明書・接続の一時エラーだけ再試行する。
             last = e
             time.sleep(1.5)
     assert last is not None
