@@ -3,31 +3,31 @@ title: グランドセイコーのブランド概要と主なコレクション�
 description: グランドセイコーの誕生と自社一貫の時計づくり、公式サイトの5つのコレクション、型式番号の表記、限定モデルや保証カードなど買取価格に関わる要素を、公式サイトと買取店の公開情報にもとづいて解説します。
 sources:
   - url: https://www.grand-seiko.com/jp-ja/worldofgrandseiko/aboutgrandseiko/history
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.grand-seiko.com/jp-ja/worldofgrandseiko
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.grand-seiko.com/jp-ja/worldofgrandseiko?category=manufacture
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.grand-seiko.com/jp-ja/terms-of-use
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.grand-seiko.com/jp-ja/collections
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.grand-seiko.com/jp-ja/collections/heritage
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.grand-seiko.com/jp-ja/collections/sbga211
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.grand-seiko.com/jp-ja/support/faq
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.grand-seiko.com/jp-ja/support/warranty
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.grand-seiko.com/jp-ja/support/maintenance
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://kaitori.e-daikoku.com/brand/brand/seiko.html
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://kaitori.rodeodrive.co.jp/brand/seiko/
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.kaitori-ginza.com/grandseiko/
-    checked: 2026-10-17
+    checked: 2026-12-31
 ---
 
 ## ブランドの概要
@@ -38,7 +38,7 @@ sources:
 
 ## 主なコレクション
 
-2026年10月17日時点の公式サイトには、「マスターピースコレクション」「エボリューション9 コレクション」「ヘリテージコレクション」「スポーツコレクション」「エレガンスコレクション」の5つのコレクションが掲載されています。スポーツコレクションにはクロノグラフやGMT、ダイバーズウオッチが含まれ、マスターピースコレクションには「アトリエ銀座」と長野県塩尻の「マイクロアーティスト工房」で手がけるムーブメントを搭載したモデルが並びます。[5]
+2026年12月31日時点の公式サイトには、「マスターピースコレクション」「エボリューション9 コレクション」「ヘリテージコレクション」「スポーツコレクション」「エレガンスコレクション」の5つのコレクションが掲載されています。スポーツコレクションにはクロノグラフやGMT、ダイバーズウオッチが含まれ、マスターピースコレクションには「アトリエ銀座」と長野県塩尻の「マイクロアーティスト工房」で手がけるムーブメントを搭載したモデルが並びます。[5]
 
 ヘリテージコレクションは、デザイン文法「グランドセイコースタイル」を確立した「44GS」や、ブランド初の自動巻モデル「62GS」を現代的に解釈したモデルなどで構成されています。[6]
 
@@ -60,11 +60,11 @@ sources:
 
 ### 保証カードと購入日
 
-2021年10月1日以降に販売されたグランドセイコーの保証期間は、購入日から5年間です。保証カードは再発行されませんが、紛失した場合は公式サイトの「保証内容の確認」から保証内容を記したPDFを印刷し、時計とともに提示できます。[9] GINZA RASINは、掲載している買取価格の条件として、外箱・内箱・保証書がそろっていること、購入日から1年以内であること、保証書の裏面に販売店と購入日の記載があることを挙げています。[13] 箱や保証書の扱いの全体像は、ガイド「時計の付属品（箱・保証書）と買取価格の関係」でご説明しています。
+2021年10月1日以降に販売されたグランドセイコーの保証期間は、購入日から5年間です。2021年1月1日から9月30日までに販売されたものも、グランドセイコーサービススタジオで修理を受け付けた際に、購入日から5年間の保証が適用されます。保証カードは再発行されませんが、紛失した場合は公式サイトの「保証内容の確認」から保証内容を記したPDFを印刷し、時計とともに提示できます。[9] GINZA RASINは、掲載している買取価格の条件として、外箱・内箱・保証書がそろっていること、購入日から1年以内であること、保証書の裏面に販売店と購入日の記載があることを挙げています。保証書の日付から1年以上経過した時計も、買取の対象としています。[13] 箱や保証書の扱いの全体像は、ガイド「時計の付属品（箱・保証書）と買取価格の関係」でご説明しています。
 
 ### 外装の傷と仕上げ
 
-グランドセイコーは、3〜4年に一度のオーバーホール（コンプリートサービス）を推奨しており、このサービスにはケースとバンドの表面を軽く磨くライトポリッシュが含まれます。深い傷には、本格研磨と必要に応じたレーザー溶接で修復する「外装リペアポリッシュサービス」が用意されています。[10] 整備してから売るかどうかは、ガイド「オーバーホールをしてから時計を売るべきか」も参考になさってください。
+グランドセイコーは、3〜4年に一度のオーバーホール（コンプリートサービス）を推奨しており、このサービスにはケースとバンドの表面を軽く磨くライトポリッシュが含まれます。ライトポリッシュを希望しない場合は、申し出れば省くことができますが、料金は変わりません。[8] 深い傷には、本格研磨と必要に応じたレーザー溶接で修復する「外装リペアポリッシュサービス」が用意されています。グランドセイコーサービススタジオで行った修理には、24か月の保証が付きます。[8][10] 整備してから売るかどうかは、ガイド「オーバーホールをしてから時計を売るべきか」も参考になさってください。
 
 ## よくある質問
 
@@ -86,16 +86,16 @@ sources:
 
 ## 出典
 
-1. グランドセイコー公式「グランドセイコーの歴史」 https://www.grand-seiko.com/jp-ja/worldofgrandseiko/aboutgrandseiko/history （2026年10月17日確認）
-2. グランドセイコー公式「グランドセイコーの世界」 https://www.grand-seiko.com/jp-ja/worldofgrandseiko （2026年10月17日確認）
-3. グランドセイコー公式「マニュファクチュール」 https://www.grand-seiko.com/jp-ja/worldofgrandseiko?category=manufacture （2026年10月17日確認）
-4. グランドセイコー公式「利用規約」 https://www.grand-seiko.com/jp-ja/terms-of-use （2026年10月17日確認）
-5. グランドセイコー公式「コレクション」 https://www.grand-seiko.com/jp-ja/collections （2026年10月17日確認）
-6. グランドセイコー公式「ヘリテージコレクション」 https://www.grand-seiko.com/jp-ja/collections/heritage （2026年10月17日確認）
-7. グランドセイコー公式「SBGA211」 https://www.grand-seiko.com/jp-ja/collections/sbga211 （2026年10月17日確認）
-8. グランドセイコー公式「よくあるご質問」 https://www.grand-seiko.com/jp-ja/support/faq （2026年10月17日確認）
-9. グランドセイコー公式「保証」 https://www.grand-seiko.com/jp-ja/support/warranty （2026年10月17日確認）
-10. グランドセイコー公式「メンテナンス」 https://www.grand-seiko.com/jp-ja/support/maintenance （2026年10月17日確認）
-11. 大黒屋「セイコー買取」 https://kaitori.e-daikoku.com/brand/brand/seiko.html （2026年10月17日確認）
-12. ロデオドライブ「セイコー（SEIKO）買取」 https://kaitori.rodeodrive.co.jp/brand/seiko/ （2026年10月17日確認）
-13. GINZA RASIN「グランドセイコーの高価買取・査定」 https://www.kaitori-ginza.com/grandseiko/ （2026年10月17日確認）
+1. グランドセイコー公式「グランドセイコーの歴史」 https://www.grand-seiko.com/jp-ja/worldofgrandseiko/aboutgrandseiko/history （2026年12月31日確認）
+2. グランドセイコー公式「グランドセイコーの世界」 https://www.grand-seiko.com/jp-ja/worldofgrandseiko （2026年12月31日確認）
+3. グランドセイコー公式「マニュファクチュール」 https://www.grand-seiko.com/jp-ja/worldofgrandseiko?category=manufacture （2026年12月31日確認）
+4. グランドセイコー公式「利用規約」 https://www.grand-seiko.com/jp-ja/terms-of-use （2026年12月31日確認）
+5. グランドセイコー公式「コレクション」 https://www.grand-seiko.com/jp-ja/collections （2026年12月31日確認）
+6. グランドセイコー公式「ヘリテージコレクション」 https://www.grand-seiko.com/jp-ja/collections/heritage （2026年12月31日確認）
+7. グランドセイコー公式「SBGA211」 https://www.grand-seiko.com/jp-ja/collections/sbga211 （2026年12月31日確認）
+8. グランドセイコー公式「よくあるご質問」 https://www.grand-seiko.com/jp-ja/support/faq （2026年12月31日確認）
+9. グランドセイコー公式「保証」 https://www.grand-seiko.com/jp-ja/support/warranty （2026年12月31日確認）
+10. グランドセイコー公式「メンテナンス」 https://www.grand-seiko.com/jp-ja/support/maintenance （2026年12月31日確認）
+11. 大黒屋「セイコー買取」 https://kaitori.e-daikoku.com/brand/brand/seiko.html （2026年12月31日確認）
+12. ロデオドライブ「セイコー（SEIKO）買取」 https://kaitori.rodeodrive.co.jp/brand/seiko/ （2026年12月31日確認）
+13. GINZA RASIN「グランドセイコーの高価買取・査定」 https://www.kaitori-ginza.com/grandseiko/ （2026年12月31日確認）

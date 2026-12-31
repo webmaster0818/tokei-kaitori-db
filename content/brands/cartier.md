@@ -3,33 +3,33 @@ title: カルティエのブランド概要と主なコレクション・型番�
 description: カルティエの時計づくりの考え方、公式サイトに掲載されているタンク・サントス・バロン ブルーなどのコレクション、型番（参照番号）の表記、付属ストラップや研磨回数など買取価格に関わる要素を、公式サイトと買取店の公開情報にもとづいて解説します。
 sources:
   - url: https://www.cartier.com/ja-jp/maison/the-story/living-heritage
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.cartier.com/ja-jp/collections/watchmaking/vision
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.cartier.com/ja-jp/watches/collections
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.cartier.com/ja-jp/watches/collections/tank
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.cartier.com/ja-jp/watches/collections/tank/%E3%82%BF%E3%83%B3%E3%82%AF-%E3%83%AB%E3%82%A4-%E3%82%AB%E3%83%AB%E3%83%86%E3%82%A3%E3%82%A8-%E3%82%A6%E3%82%A9%E3%83%83%E3%83%81-CRWGTA0373
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.cartier.com/ja-jp/watches/collections/santos-de-cartier
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.cartier.com/ja-jp/watches/collections/santos-de-cartier/%E3%82%B5%E3%83%B3%E3%83%88%E3%82%B9-%E3%83%88-%E3%82%A5-%E3%82%AB%E3%83%AB%E3%83%86%E3%82%A3%E3%82%A8-%E3%82%A6%E3%82%A9%E3%83%83%E3%83%81-CRWSSA0018
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.cartier.com/ja-jp/watches/collections/ballon-de-cartier
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.cartier.com/ja-jp/services/watches/our-watch-warranties
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.cartier.com/ja-jp/services/watches/our-watch-warranties/warranty
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.cartier.com/ja-jp/services/your-purchase-concierge/faq/creations/watches
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://www.cartier.com/ja-jp/services/watches/our-watchmaking-services
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://kaitori.e-daikoku.com/brand/brand/cartier.html
-    checked: 2026-10-17
+    checked: 2026-12-31
   - url: https://kaitori.rodeodrive.co.jp/brand/cartier/
-    checked: 2026-10-17
+    checked: 2026-12-31
 ---
 
 ## ブランドの概要
@@ -42,13 +42,13 @@ sources:
 
 ## 主なコレクション
 
-2026年10月17日時点の公式サイトでは、男性向けのウォッチとして「タンク」「サントス ドゥ カルティエ」「バロン ブルー ドゥ カルティエ」が、女性向けのウォッチとして「ベニュワール」「タンク」「パンテール ドゥ カルティエ」が紹介されています。[3]
+2026年12月31日時点の公式サイトの時計一覧では、「タンク」「サントス ドゥ カルティエ」「バロン ブルー ドゥ カルティエ」「パンテール ドゥ カルティエ」「ベニュワール」「パシャ ドゥ カルティエ」「トーチュ」「ロードスター ドゥ カルティエ」などのコレクションから時計を探せます。[3]
 
 タンクのページには「タンク ルイ カルティエ」「タンク フランセーズ」「タンク マスト ドゥ カルティエ」などが掲載されています。[4] サントスのページには、飛行家アルベルト・サントス＝デュモンのパイオニア精神を受け継ぐ「サントス ドゥ カルティエ」と「サントス デュモン」が並びます。[6] バロン ブルー ドゥ カルティエには、28mm、33mm、36mm、42mmのケースサイズがあります。[8] 同じ名前の時計でもサイズや素材、ムーブメントの違いでモデルが分かれていますので、売却の際は型番まで確かめることが大切です。
 
 ## 型番の表記
 
-カルティエ公式サイトの製品ページでは、型番が「参照」の項目名で記載されています（例：参照 WSSA0018、参照 WGTA0373）。公式サイトで確認できる範囲では、型番はWで始まる8文字の英数字で、製品ページのアドレスには先頭に「CR」を付けた形（CRWSSA0018など）で含まれています。[5][6][7][8] 英数字の各部分が何を表すかは公式サイトで説明されていないため、当サイトでは読み方を掲載しておりません。
+カルティエ公式サイトの製品ページでは、型番が「参照」の項目名で記載されています（例：参照 WSSA0018、参照 WGTA0373）。公式サイトで確認できる範囲では、型番の多くはWで始まる8文字の英数字で、「HPI」で始まるものもあります。製品ページのアドレスには、先頭に「CR」を付けた形（CRWSSA0018など）で含まれています。[5][6][7][8] 英数字の各部分が何を表すかは公式サイトで説明されていないため、当サイトでは読み方を掲載しておりません。
 
 型番とは別に、時計のケースには製造番号が刻印されています。カルティエ国際保証は、この製造番号が削除されていたり、はっきり読み取れなかったりする場合は適用されません。[10]
 
@@ -64,7 +64,7 @@ sources:
 
 ### 保証書の日付と製造番号
 
-ロデオドライブは、保証書の日付が1年以上たった時計や廃盤モデルについては、シリアルと保証書の日付によって買取価格が異なるとしています。[14] カルティエ国際保証の期間は購入日から24カ月で、「Cartier Care」に登録すると保証期間を8年間に延長できます。[9][10]
+ロデオドライブは、保証書の日付が1年以上たった時計や廃盤モデルについては、シリアルと保証書の日付によって買取価格が異なるとしています。[14] カルティエ国際保証の期間は購入日から24カ月で、「Cartier Care」に登録すると保証期間を8年間に延長できます。延長した保証は、その時計をあとから購入した人や所有する人にも適用されます。[9][10]
 
 ### 研磨の回数
 
@@ -86,17 +86,17 @@ sources:
 
 ## 出典
 
-1. カルティエ公式「リビング ヘリテージ」 https://www.cartier.com/ja-jp/maison/the-story/living-heritage （2026年10月17日確認）
-2. カルティエ公式「カルティエ ウォッチメイキング：ビジョン」 https://www.cartier.com/ja-jp/collections/watchmaking/vision （2026年10月17日確認）
-3. カルティエ公式「ウォッチ コレクション」 https://www.cartier.com/ja-jp/watches/collections （2026年10月17日確認）
-4. カルティエ公式「タンク」 https://www.cartier.com/ja-jp/watches/collections/tank （2026年10月17日確認）
-5. カルティエ公式「タンク ルイ カルティエ ウォッチ WGTA0373」 https://www.cartier.com/ja-jp/watches/collections/tank/%E3%82%BF%E3%83%B3%E3%82%AF-%E3%83%AB%E3%82%A4-%E3%82%AB%E3%83%AB%E3%83%86%E3%82%A3%E3%82%A8-%E3%82%A6%E3%82%A9%E3%83%83%E3%83%81-CRWGTA0373 （2026年10月17日確認）
-6. カルティエ公式「サントス ドゥ カルティエ」 https://www.cartier.com/ja-jp/watches/collections/santos-de-cartier （2026年10月17日確認）
-7. カルティエ公式「サントス ドゥ カルティエ ウォッチ WSSA0018」 https://www.cartier.com/ja-jp/watches/collections/santos-de-cartier/%E3%82%B5%E3%83%B3%E3%83%88%E3%82%B9-%E3%83%88-%E3%82%A5-%E3%82%AB%E3%83%AB%E3%83%86%E3%82%A3%E3%82%A8-%E3%82%A6%E3%82%A9%E3%83%83%E3%83%81-CRWSSA0018 （2026年10月17日確認）
-8. カルティエ公式「バロン ブルー ドゥ カルティエ」 https://www.cartier.com/ja-jp/watches/collections/ballon-de-cartier （2026年10月17日確認）
-9. カルティエ公式「ウォッチの保証」 https://www.cartier.com/ja-jp/services/watches/our-watch-warranties （2026年10月17日確認）
-10. カルティエ公式「カルティエ国際修理保証」 https://www.cartier.com/ja-jp/services/watches/our-watch-warranties/warranty （2026年10月17日確認）
-11. カルティエ公式「よくある質問：ウォッチ」 https://www.cartier.com/ja-jp/services/your-purchase-concierge/faq/creations/watches （2026年10月17日確認）
-12. カルティエ公式「ウォッチのケアサービス」 https://www.cartier.com/ja-jp/services/watches/our-watchmaking-services （2026年10月17日確認）
-13. 大黒屋「カルティエ時計買取」 https://kaitori.e-daikoku.com/brand/brand/cartier.html （2026年10月17日確認）
-14. ロデオドライブ「カルティエ（CARTIER）買取」 https://kaitori.rodeodrive.co.jp/brand/cartier/ （2026年10月17日確認）
+1. カルティエ公式「生きた遺産」 https://www.cartier.com/ja-jp/maison/the-story/living-heritage （2026年12月31日確認）
+2. カルティエ公式「カルティエ ウォッチメイキング：ビジョン」 https://www.cartier.com/ja-jp/collections/watchmaking/vision （2026年12月31日確認）
+3. カルティエ公式「ウォッチ コレクション」 https://www.cartier.com/ja-jp/watches/collections （2026年12月31日確認）
+4. カルティエ公式「タンク」 https://www.cartier.com/ja-jp/watches/collections/tank （2026年12月31日確認）
+5. カルティエ公式「タンク ルイ カルティエ ウォッチ WGTA0373」 https://www.cartier.com/ja-jp/watches/collections/tank/%E3%82%BF%E3%83%B3%E3%82%AF-%E3%83%AB%E3%82%A4-%E3%82%AB%E3%83%AB%E3%83%86%E3%82%A3%E3%82%A8-%E3%82%A6%E3%82%A9%E3%83%83%E3%83%81-CRWGTA0373 （2026年12月31日確認）
+6. カルティエ公式「サントス ドゥ カルティエ」 https://www.cartier.com/ja-jp/watches/collections/santos-de-cartier （2026年12月31日確認）
+7. カルティエ公式「サントス ドゥ カルティエ ウォッチ WSSA0018」 https://www.cartier.com/ja-jp/watches/collections/santos-de-cartier/%E3%82%B5%E3%83%B3%E3%83%88%E3%82%B9-%E3%83%88-%E3%82%A5-%E3%82%AB%E3%83%AB%E3%83%86%E3%82%A3%E3%82%A8-%E3%82%A6%E3%82%A9%E3%83%83%E3%83%81-CRWSSA0018 （2026年12月31日確認）
+8. カルティエ公式「バロン ブルー ドゥ カルティエ」 https://www.cartier.com/ja-jp/watches/collections/ballon-de-cartier （2026年12月31日確認）
+9. カルティエ公式「ウォッチの保証」 https://www.cartier.com/ja-jp/services/watches/our-watch-warranties （2026年12月31日確認）
+10. カルティエ公式「カルティエ国際修理保証」 https://www.cartier.com/ja-jp/services/watches/our-watch-warranties/warranty （2026年12月31日確認）
+11. カルティエ公式「よくある質問：ウォッチ」 https://www.cartier.com/ja-jp/services/your-purchase-concierge/faq/creations/watches （2026年12月31日確認）
+12. カルティエ公式「ウォッチのケアサービス」 https://www.cartier.com/ja-jp/services/watches/our-watchmaking-services （2026年12月31日確認）
+13. 大黒屋「カルティエ時計買取」 https://kaitori.e-daikoku.com/brand/brand/cartier.html （2026年12月31日確認）
+14. ロデオドライブ「カルティエ（CARTIER）買取」 https://kaitori.rodeodrive.co.jp/brand/cartier/ （2026年12月31日確認）

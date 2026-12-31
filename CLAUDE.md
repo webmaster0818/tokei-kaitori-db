@@ -669,3 +669,10 @@
 - ⚠️ **/chronicle（出典1・創業と社名の由来）は確認日 10/17 のまま**: 200 で開くが本文が JavaScript で読み込まれ、HTML に年表がない
 - ⚠️ **rolex.com は curl 既定UA に 403**（12/30・/ja/watches/milgauss・利用規約のページ）＝開き直さない。ロレックス公式を出典にする頁（models/ のロレックス各頁・brands/rolex・rolex-reference-numbers ほか、確認日 10/17）は再照合できない
 - precheck 全項目OK・計測リンク（A8）2→2・lastmod はこの1件を手で 12/30
+
+### 2026-12-31 朝 ①朝ルーチン：/brand/cartier/ の解説（content/brands/cartier.md・確認日 10/17 で最古の群）を公式で再確認
+- **公式照合（12/31 09:35〜09:36・curl 既定UA・200・robots 許可）**: cartier.com の12ページと大黒屋・ロデオドライブ
+- **直した所**: 「男性向け＝…、女性向け＝…が紹介されています」は今の時計一覧に無い → 一覧の絞り込みにあるコレクション名に（ロードスター ドゥ カルティエ・トーチュ・パシャを含む）。「型番はWで始まる8文字」→「HPI」で始まるものもあるため「多くは」に。延長保証は次の所有者にも適用されることを追記。出典1のページ名を「生きた遺産」に
+- content/brands/grand-seiko.md も同じ手順で全出典を照合し 12/31 に更新したが、**/brand/grand-seiko/ は公開していない（本番 404）**＝公開するときにそのまま使える。最古の頁を選ぶときは先に out/ にあるかを見る
+- ⚠️ **開けないため照合できない頁**: iwc・panerai・hublot・vacheron-constantin（公式の robots.txt が 403）、tudor（robots.txt は許可だが /ja/century-tudor の本文が 403）＝確認日 10/17 のまま。開き直さない
+- precheck 全項目OK・計測リンク（A8）2→2・lastmod はこの1件を手で 12/31
