@@ -676,3 +676,10 @@
 - content/brands/grand-seiko.md も同じ手順で全出典を照合し 12/31 に更新したが、**/brand/grand-seiko/ は公開していない（本番 404）**＝公開するときにそのまま使える。最古の頁を選ぶときは先に out/ にあるかを見る
 - ⚠️ **開けないため照合できない頁**: iwc・panerai・hublot・vacheron-constantin（公式の robots.txt が 403）、tudor（robots.txt は許可だが /ja/century-tudor の本文が 403）＝確認日 10/17 のまま。開き直さない
 - precheck 全項目OK・計測リンク（A8）2→2・lastmod はこの1件を手で 12/31
+
+### 2027-01-01 朝 ①朝ルーチン：/brand/audemars-piguet/ の解説（content/brands/audemars-piguet.md・確認日 10/17）を公式で再確認
+- **公式照合（1/1 09:18〜09:22・curl 既定UA・200・robots 許可）**: audemarspiguet.com/jp/ja の about/origins・about/commitments・watch-collection・15510ST の製品ページ・collections/code-11-59-collection・services/faq と大黒屋 audemarspiguet.html
+- **直した所**: 掲載コレクション → 公式メニューの7つ（ロイヤル オーク ジュエリー コレクションを追加、ネオ フレーム・エタブリスールは公式の日本語表記に、「“150周年ヘリテージ” 懐中時計」はメニューに無いため外す）。型番の例 26398BC.OO.D002CR.02 → CODE 11.59 のページで確認できた .99 に。出典1の URL を転送先（/about/origins）に、出典5（CODE 11.59 のページ）を追加して以降の番号を繰り下げ
+- ⚠️ /watch-collection の時計の一覧は JavaScript で読み込まれ、HTML に型番が無い（確認できるのはメニューだけ）
+- models/ の royal-oak・royal-oak-offshore・code-11-59 は確認日 10/17 のまま（未照合・audemarspiguet.com は開ける）
+- precheck 全項目OK・計測リンク（A8）2→2・lastmod はこの1件を手で 1/1
