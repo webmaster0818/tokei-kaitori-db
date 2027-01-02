@@ -4,7 +4,7 @@
 
 経路検証(2026-07-29)で確定した4社の公開「型番別買取価格」ページを取得し、
 型番×日付×社×価格のレコードに正規化して保存する。
-- 全て robots.txt 許可パス・実在ページのみ(検証済み)。リクエスト間2秒スリープ。
+- 全て robots.txt 許可パス・実在ページのみ(検証済み)。リクエスト間10秒スリープ（2027-01-02 に2秒から変更）。
 - 掲載時は出典URL+取得日を必ず表示する前提のデータ構造。
 - 価格の捏造・推定はしない: パースできない行はスキップしてskip数を記録。
 
@@ -18,6 +18,7 @@ import importlib
 import importlib.util
 import json
 import math
+import os
 import re
 import ssl
 import statistics
@@ -44,7 +45,56 @@ def robots_ok(url: str) -> tuple[bool, str]:
         spec.loader.exec_module(mod)  # type: ignore[union-attr]
         _robots[url] = mod.check(url)
     return _robots[url]
-SLEEP = 2.0
+SLEEP = 10.0  # 2027-01-02: 2秒→10秒（全40ページで約8分）
+
+# 2027-01-02: 本文が 401/403/429 の店は、その場で残りのページも開かず、data/fetch-stopped.json に記録して翌日以降も開かない。
+# 前回の値は元の取得日つきで載せ続ける（14日の期限の対象外）。再開は、店の許可を人が確かめてからこのファイルの行を消す。
+REFUSED_STATUS = (401, 403, 429)
+STOPPED_PATH = ROOT / "data" / "fetch-stopped.json"
+
+
+def load_stopped() -> dict[str, dict]:
+    if not STOPPED_PATH.exists():
+        return {}
+    return json.loads(STOPPED_PATH.read_text(encoding="utf-8"))["shops"]
+
+
+def write_json(path: Path, data: object) -> None:
+    """一時ファイルに書いてから置き換える（書き込み中に止まっても前のファイルが壊れない）。"""
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+def carry_failed_pages(failed: list[tuple[str, str]], stopped: dict[str, dict], limit_days: int) -> tuple[list[dict], dict[str, str]]:
+    """開けなかったページ（店, URL）の行を、そのページの行がある直近のスナップショットから引き継ぐ。
+
+    店の一部のページだけ失敗した日は、店単位の引き継ぎ（今日0件の店が対象）が効かず、そのページの型番が消えていた。
+    取得日（fetched_at）は元のまま。limit_days より古い行は引き継がない（取得を止めた店は期限なし）。
+    """
+    rows_out: list[dict] = []
+    src: dict[str, str] = {}
+    left = set(failed)
+    for f in sorted((ROOT / "data" / "prices").glob("*.json"), reverse=True):
+        if not left or (date.fromisoformat(TODAY) - date.fromisoformat(f.stem)).days > limit_days:
+            break
+        if f.stem == TODAY:
+            continue
+        by_page: dict[tuple[str, str], list[dict]] = {}
+        for r in json.loads(f.read_text(encoding="utf-8")).get("records", []):
+            k = (r["shop_id"], r.get("source_url") or "")
+            if k in left:
+                r["fetched_at"] = r.get("fetched_at") or f.stem
+                by_page.setdefault(k, []).append(r)
+        for k, rows in by_page.items():
+            left.discard(k)
+            keep = [r for r in rows if k[0] in stopped
+                    or (date.fromisoformat(TODAY) - date.fromisoformat(r["fetched_at"][:10])).days <= limit_days]
+            if keep:
+                rows_out.extend(keep)
+                src[keep[0]["shop"]] = f.stem
+    return rows_out, src
 
 # scripts/shops/<shop_id>.py のパーサで取得する店（2026-10-17 追加。ギャラリーレアは同日の第2弾で採用）。
 # 宝石広場（housekihiroba）は保留・ピアゾ（piazo）は不採用のため入れない。
@@ -197,7 +247,7 @@ def fetch(url: str, encoding: str = "utf-8") -> str:
         except (ssl.SSLError, urllib.error.URLError) as e:
             # 証明書・接続の一時エラーだけ再試行する。
             last = e
-            time.sleep(1.5)
+            time.sleep(SLEEP)
     assert last is not None
     raise last
 
@@ -502,7 +552,16 @@ def main() -> None:
         for _b, _url in _mod.URLS.items():
             jobs.append((f"{_mod.SHOP_ID}:{_b}", _url, _mod.ENCODING, _mod.parse, _mod.BRANDS[_b]))
 
+    stopped = load_stopped()
+    failed: list[tuple[str, str]] = []  # 開けなかったページ（店, URL）
     for name, url, enc, parser, brand in jobs:
+        shop_id = name.split(":")[0]
+        if shop_id in stopped:
+            failed.append((shop_id, url))
+            msg = f"{name}: 取得を止めている（{stopped[shop_id]['date']} に HTTP {stopped[shop_id]['status']}）"
+            errors.append(msg)
+            print(f"🚨 {msg}")
+            continue
         try:
             html = fetch(url, enc)
             rows = parser(html, url)
@@ -513,8 +572,13 @@ def main() -> None:
             records.extend(rows)
             print(f"{name}: {len(rows)} records")
         except Exception as e:
+            failed.append((shop_id, url))
             errors.append(f"{name}: {e}")
             print(f"NG {name}: {e}")
+            if isinstance(e, urllib.error.HTTPError) and e.code in REFUSED_STATUS:
+                stopped[shop_id] = {"date": TODAY, "status": e.code, "url": url}
+                write_json(STOPPED_PATH, {"_note": "本文が 401/403/429 で断られた店。取得しない。前回の値を取得日つきで掲載し続ける。再開は人が確かめてから行を消す。",
+                                          "shops": stopped})
         time.sleep(SLEEP)
 
     # 自動取得をやめた店は、最後に取得した日の値を載せる
@@ -529,9 +593,15 @@ def main() -> None:
     #      各レコードは元の fetched_at を持っており、ページには取得日が出るので
     #      「いつ時点の価格か」は読者に正しく伝わる。古すぎるものは引き継がない。
     CARRY_DAYS = 14
+    page_rows, carried_pages = carry_failed_pages(failed, stopped, CARRY_DAYS)
+    records.extend(page_rows)
+    for shop, day in carried_pages.items():
+        msg = f"{shop}: 開けなかったページの {sum(r['shop'] == shop for r in page_rows)}件を {day} の値（取得日つき）で引き継いだ"
+        errors.append(msg)
+        print("⚠️ " + msg)
     today_shops = {r["shop"] for r in records}
     snaps = sorted((ROOT / "data" / "prices").glob("*.json"))
-    carried: dict[str, str] = {}
+    carried: dict[str, str] = dict(carried_pages)
     for f in reversed([x for x in snaps if x.stem != TODAY]):
         if (date.fromisoformat(TODAY) - date.fromisoformat(f.stem)).days > CARRY_DAYS:
             break
@@ -592,9 +662,8 @@ def main() -> None:
     # 保存
     out_dir = ROOT / "data" / "prices"
     out_dir.mkdir(parents=True, exist_ok=True)
-    json.dump({"fetched_at": TODAY, "records": records, "errors": errors,
-               "carried_over": carried, "held": held_log},
-              open(out_dir / f"{TODAY}.json", "w"), ensure_ascii=False, indent=1)
+    write_json(out_dir / f"{TODAY}.json", {"fetched_at": TODAY, "records": records, "errors": errors,
+                                           "carried_over": carried, "held": held_log})
 
     # 型番マスタ更新(観測ベース: どの社に載っているか=実需の証拠)
     master_path = ROOT / "data" / "watch-master.json"
@@ -622,7 +691,7 @@ def main() -> None:
         print(f"マスタから旧表記/消滅した型番を除去: {len(dropped)}件")
 
     master["updated_at"] = TODAY
-    json.dump(master, open(master_path, "w"), ensure_ascii=False, indent=1)
+    write_json(master_path, master)
 
     # 型番別履歴に追記(当日レコードのみ)
     hist_dir = ROOT / "data" / "history"
